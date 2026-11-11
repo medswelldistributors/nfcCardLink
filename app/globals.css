@@ -1,0 +1,4 @@
+/* Shared base. Page-specific styles live in styles/*.css under a wrapper class. */
+body {
+  font-family: var(--font-poppins), sans-serif;
+}

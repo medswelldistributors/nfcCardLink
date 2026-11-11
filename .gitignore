@@ -9,3 +9,5 @@ docs/perf/*.json
 docs/perf/screens/
 playwright-report/
 test-results/
+next-env.d.ts
+out-image/
