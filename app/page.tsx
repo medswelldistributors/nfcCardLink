@@ -11,8 +11,8 @@ import "@/styles/home.css";
 export const metadata = pageMeta({
   title: "MedsWell Distributors – Medical Supplies, Surkhai (Navsari)",
   absolute: true,
-  description:
-    "MedsWell Distributors, Surkhai, Chikhli, Navsari (Gujarat). Browse our catalogue of tablets, capsules, syrups, injections and more, and order on WhatsApp: +91 99046 85222.",
+  // The brief's 4.2 text is 171 characters; 9.3 allows 160, so "our catalogue of" was dropped.
+  description: "MedsWell Distributors, Surkhai, Chikhli, Navsari (Gujarat). Browse tablets, capsules, syrups, injections and more, and order on WhatsApp: +91 99046 85222.",
   path: "/",
   imageAlt: "MedsWell Distributors",
 });

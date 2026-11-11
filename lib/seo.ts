@@ -70,11 +70,14 @@ export function fitTitle(base: string): { title: string; absolute: boolean } {
 
 export const fullTitle = (t: { title: string; absolute: boolean }) => (t.absolute ? t.title : `${t.title}${TITLE_SUFFIX}`);
 
+/** 6.2: "<name> (<content>) <form> by <company>.[ MRP ₹<mrp>.] Order from …", at most 160 characters. When it is too
+ *  long, the first sentence is cut at a word, so the MRP and the closing sentence always stay whole. */
 export function productDescription(p: Product) {
-  const main = `${p.name} (${p.content}) ${p.form} by ${p.companyName}.${p.mrp ? ` MRP ₹${p.mrp}.` : ""}`;
   const tail = " Order from MedsWell Distributors, Navsari, on WhatsApp.";
-  const full = `${main}${tail}`.replace(/\s+/g, " ").trim();
-  return full.length <= 160 ? full : clip(full, 160);
+  const mrp = p.mrp ? ` MRP ₹${p.mrp}.` : "";
+  const main = `${p.name} (${p.content}) ${p.form} by ${p.companyName}.`.replace(/\s+/g, " ").trim();
+  const room = 160 - tail.length - mrp.length;
+  return `${main.length > room ? clip(main, room) : main}${mrp}${tail}`;
 }
 
 // ---------- JSON-LD ----------
