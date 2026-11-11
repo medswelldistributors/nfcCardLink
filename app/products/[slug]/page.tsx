@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { OrderBar } from "@/components/cart/OrderBar";
 import { CatalogueFooter } from "@/components/layout/SiteFooter";
-import { ProductDetail } from "@/components/product/ProductDetail";
+import { ProductPageClient } from "@/components/product/ProductPageClient";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { all, bySlug, productTitleFor } from "@/lib/catalogue/build-data";
 import { CATEGORY_LABELS } from "@/lib/catalogue/categories";
@@ -39,7 +39,7 @@ export default async function ProductPage({ params }: Params) {
   return (
     <div className="page-catalogue page-product">
       <main className="container py-4">
-        <ProductDetail product={p} related={relatedProducts(all(), p)} />
+        <ProductPageClient product={p} related={relatedProducts(all(), p)} />
       </main>
       <CatalogueFooter />
       <OrderBar />

@@ -128,6 +128,135 @@ section("message", async () => {
   return `${cases.length} carts`;
 });
 
+/* ===================================================================================================
+   freshness — merge(snapshot, meta, deltas) and the meta/delta decision, on fixtures (no network)
+   =================================================================================================== */
+section("freshness", async () => {
+  const { freshen, merge } = await import("../lib/catalogue/freshness");
+  const { toProduct, assignSlugs, sortForDisplay } = await import("../lib/catalogue/normalize");
+  type RestDoc = import("../lib/catalogue/firestore-rest").RestDoc;
+  type Meta = import("../lib/catalogue/freshness").Meta;
+  type CatalogueFile = import("../lib/catalogue/types").CatalogueFile;
+
+  const T = "2026-11-01T00:00:00.000000Z";
+  const BEFORE = "2026-10-01T10:00:00Z";
+  const AFTER = "2026-11-05T12:00:00.123456Z";
+  const doc = (id: string, name: string, form: string, rate: number, createdAt: string, updatedAt?: string): RestDoc => ({
+    name: `projects/demo-medswell/databases/(default)/documents/catlogue/${id}`,
+    fields: {
+      name: { stringValue: name },
+      companyName: { stringValue: "ACME" },
+      content: { stringValue: "Paracetamol" },
+      form: { stringValue: form },
+      mg: { stringValue: "500mg" },
+      mrp: { integerValue: "40" },
+      rate: { doubleValue: rate },
+      unitOfSale: { stringValue: "PCS|BOX" },
+      unitName: { stringValue: "Strip" },
+      imageUrl: { nullValue: null },
+      createdAt: { timestampValue: createdAt },
+      ...(updatedAt ? { updatedAt: { timestampValue: updatedAt } } : {}),
+    },
+  });
+  const base = [
+    doc("A1", "Alpha Tab", "Tablet", 10, BEFORE),
+    doc("B2", "Beta Syrup", "Syrup", 20, BEFORE),
+    doc("C3", "Venolok", "Injection", 30, BEFORE),
+    doc("D4", "Delta Cream", "Cream", 40, BEFORE),
+    doc("E5", "Echo Caps", "Capsule", 50, BEFORE),
+  ];
+  const snapshot = (): CatalogueFile => ({ snapshotAt: T, builtAt: T, products: sortForDisplay(assignSlugs(base.map(toProduct))) });
+  const ids = (f: CatalogueFile) => f.products.map((p) => p.id);
+  const fake = (meta: Meta | Error, created: RestDoc[] = [], updated: RestDoc[] = []) => {
+    const calls = { meta: 0, query: 0 };
+    return {
+      calls,
+      io: {
+        getMeta: async () => {
+          calls.meta++;
+          if (meta instanceof Error) throw meta;
+          return meta;
+        },
+        runQuery: async (field: "createdAt" | "updatedAt") => {
+          calls.query++;
+          return field === "createdAt" ? created : updated;
+        },
+      },
+    };
+  };
+  const check = (cond: unknown, what: string) => {
+    if (!cond) throw new Error(what);
+  };
+
+  // (a) meta 404 → the deltas are applied
+  {
+    const s = snapshot();
+    const { io, calls } = fake(null, [doc("F6", "Foxtrot Tab", "Tablet", 60, AFTER)]);
+    const { file } = await freshen(s, io);
+    check(calls.query === 2, `(a) expected 2 queries, got ${calls.query}`);
+    check(file.products.some((p) => p.id === "F6"), "(a) new product not added");
+  }
+  // (b) version <= T → no queries are made
+  {
+    const s = snapshot();
+    const { io, calls } = fake({ version: T, deletedIds: [] });
+    const { file } = await freshen(s, io);
+    check(calls.meta === 1 && calls.query === 0, `(b) expected 1 meta read and 0 queries, got ${calls.meta}/${calls.query}`);
+    check(file === s, "(b) snapshot should be returned unchanged");
+  }
+  // (c) an updated rate → the product is replaced in place
+  {
+    const s = snapshot();
+    const before = ids(s);
+    const { io } = fake({ version: AFTER, deletedIds: [] }, [], [doc("B2", "Beta Syrup", "Syrup", 99, BEFORE, AFTER)]);
+    const { file } = await freshen(s, io);
+    assertEqual(ids(file), before, "(c) order changed");
+    check(file.products.find((p) => p.id === "B2")!.rate === 99, "(c) rate not updated");
+    check(file.products.length === s.products.length, "(c) count changed");
+  }
+  // (d) a new product → added, with its slug and display position
+  {
+    const s = snapshot();
+    const { io } = fake({ version: AFTER, deletedIds: [] }, [doc("B0", "Bravo Drops", "Drops", 5, AFTER)]);
+    const { file } = await freshen(s, io);
+    const p = file.products.find((x) => x.id === "B0");
+    check(p && p.slug === "bravo-drops", `(d) slug: ${p?.slug}`);
+    // liquid comes after tablet and capsule; within liquid, id order: "B0" < "B2"
+    assertEqual(ids(file), ["A1", "E5", "B0", "B2", "D4", "C3"], "(d) display position");
+  }
+  // (e) a deletedIds entry → removed (also when version <= T, without queries)
+  {
+    const s = snapshot();
+    const { io, calls } = fake({ version: T, deletedIds: ["D4", "not-in-list"] });
+    const { file } = await freshen(s, io);
+    check(calls.query === 0, "(e) no queries expected");
+    check(!file.products.some((p) => p.id === "D4") && file.products.length === s.products.length - 1, "(e) D4 not removed");
+  }
+  // (f) a network error → the snapshot is unchanged
+  {
+    const s = snapshot();
+    const { io, calls } = fake(new Error("offline"));
+    const { file } = await freshen(s, io);
+    check(file === s && calls.query === 0, "(f) snapshot changed on a network error");
+  }
+  // (g) a new product named like an existing one → it gets the id suffix, and the old product keeps its slug
+  {
+    const s = snapshot();
+    const { io } = fake({ version: AFTER, deletedIds: [] }, [doc("XyZ987abc", "VENOLOK", "Injection", 31, AFTER)]);
+    const { file } = await freshen(s, io);
+    check(file.products.find((p) => p.id === "C3")!.slug === "venolok", "(g) the old product lost its slug");
+    check(file.products.find((p) => p.id === "XyZ987abc")!.slug === "venolok-xyz987", `(g) new slug: ${file.products.find((p) => p.id === "XyZ987abc")?.slug}`);
+  }
+  // merge() is pure: the snapshot object is never mutated
+  {
+    const s = snapshot();
+    const copy = JSON.stringify(s);
+    merge(s, { version: AFTER, deletedIds: ["A1"] }, [toProduct(doc("Z9", "Zulu", "Tablet", 1, AFTER))]);
+    check(JSON.stringify(s) === copy, "merge mutated its input");
+  }
+  return "7 cases";
+});
+
 /* =================================================================================================== */
 const only = process.argv.slice(2);
 let failed = 0;
