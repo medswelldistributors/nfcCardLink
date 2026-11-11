@@ -257,6 +257,94 @@ section("freshness", async () => {
   return "7 cases";
 });
 
+/* ===================================================================================================
+   parser — legacy/helper.js parseBulkProducts vs lib/parse-bulk.ts on the same text
+   =================================================================================================== */
+section("parser", async () => {
+  const { parseBulkProducts } = await import("../lib/parse-bulk");
+
+  // ---- OLD (verbatim from legacy/helper.js) ----
+  /* eslint-disable */
+  // @ts-nocheck
+  function oldParseBulkProducts(rawText: any) {
+    if (!rawText || typeof rawText !== "string") return [];
+
+    const productBlocks = rawText.trim().split(/\n\s*\n/); // product separator
+
+    return productBlocks
+      .map((block: string, index: number) => {
+        const lines = block.split("\n").map((line) => line.trim());
+
+        // Remove trailing empty lines only
+        while (lines.length && lines[lines.length - 1] === "") {
+          lines.pop();
+        }
+
+        // Required fields count = 9 (including companyName)
+        if (lines.length < 9) {
+          console.warn(`❌ Product ${index + 1} skipped: missing required fields (need 9 lines)`);
+          return null;
+        }
+
+        const [
+          name,
+          companyName,
+          content,
+          form,
+          mg,
+          mrp,
+          rate,
+          unitOfSale,
+          unitName,
+          imageUrl, // optional
+        ] = lines;
+
+        return {
+          id: name.toLowerCase().replace(/\s+/g, ""),
+          name,
+          companyName,
+          content,
+          form,
+          mg,
+          mrp: mrp && mrp.trim() !== "-" ? Number(mrp) : null,
+          rate: rate && rate.trim() !== "-" ? Number(rate) : null,
+          unitOfSale: "PCS|BOX",
+          unitName,
+          imageUrl: imageUrl || null, // ✅ safe default
+        };
+      })
+      .filter(Boolean);
+  }
+  /* eslint-enable */
+  // ---- end OLD ----
+
+  const README = ["Dolo 650", "Micro Labs", "Paracetamol", "Tablet", "650mg", "35", "28", "Strip", "Tablet", "https://example.com/dolo.jpg", "", "Crocin Advance", "GSK", "Paracetamol", "Tablet", "500mg", "25", "20", "Box", "Tablet"].join("\n");
+  const EIGHT = ["Short One", "Co", "Content", "Tablet", "5mg", "10", "8", "Strip"].join("\n") + "\n\n" + ["Full One", "Co", "Content", "Tablet", "5mg", "10", "8", "Strip", "Tablet"].join("\n");
+  const DASH = ["Ozole-D", "Abbott", "Omeprazole and Domperidone", "Capsules", "20 mg + 10 mg", "-", "-", "15 Capsules", "Strip", "https://example.com/ozole.jpg"].join("\n");
+  const CRLF = "\r\n\r\n" + README.replace(/\n/g, "\r\n").replace("\r\n\r\n", "\r\n\r\n\r\n   \r\n") + "\r\n\r\n\r\n";
+  const fixtures: [string, string, number][] = [
+    ["README example", README, 2],
+    ["8-line block skipped", EIGHT, 1],
+    ["'-' as mrp", DASH, 1],
+    ["CRLF + extra blank lines", CRLF, 2],
+  ];
+
+  const warn = console.warn;
+  console.warn = () => {}; // both parsers log skipped blocks
+  try {
+    for (const [name, text, expected] of fixtures) {
+      const a = parseBulkProducts(text);
+      const b = oldParseBulkProducts(text);
+      assertEqual(a, b, `parser differs: ${name}`);
+      if (a.length !== expected) throw new Error(`${name}: expected ${expected} products, got ${a.length}`);
+    }
+  } finally {
+    console.warn = warn;
+  }
+  if (parseBulkProducts(DASH)[0].mrp !== null) throw new Error("'-' must parse to null");
+  return `${fixtures.length} fixtures`;
+});
+
 /* =================================================================================================== */
 const only = process.argv.slice(2);
 let failed = 0;

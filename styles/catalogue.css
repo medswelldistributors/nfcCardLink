@@ -1,21 +1,22 @@
-/* Copied verbatim from legacy/catlogue.html <style>, scoped under .page-catalogue (brief 3.1).
+/* Copied verbatim from legacy/catlogue.html <style>, scoped under :where(.page-catalogue) (brief 3.1): the
+   :where() adds no specificity, so every old rule keeps its old priority against Bootstrap.
    Only change: font-family "Poppins" → the self-hosted next/font variable.
    New rules for the new pages are at the end, in their own section. */
 
 /* Wrapper: stands in for <body>. */
-.page-catalogue {
+:where(.page-catalogue) {
   min-height: 100vh;
   display: flow-root;
 }
 
-.page-catalogue {
+:where(.page-catalogue) {
   --bs-primary-rgb: 13, 110, 253; /* Bootstrap Blue for consistency */
   --brand-secondary: #f0f5ff;
   --brand-text: #343a40;
   --brand-light-gray: #f8f9fa;
   --brand-border: #dee2e6;
 }
-.page-catalogue {
+:where(.page-catalogue) {
   font-family: var(--font-poppins), sans-serif;
   background-color: #fcfdff;
   color: var(--brand-text);
@@ -23,7 +24,7 @@
 /* =============================================
    Product Card - Responsive Styles
    ============================================= */
-.page-catalogue .product-card {
+:where(.page-catalogue) .product-card {
   border: 1px solid var(--brand-border);
   border-radius: 0.75rem;
   overflow: hidden;
@@ -37,11 +38,11 @@
 }
 
 /* Keep Bootstrap h-100 for equal height cards in row */
-.page-catalogue .product-card.h-100 {
+:where(.page-catalogue) .product-card.h-100 {
   height: 100% !important;
 }
 
-.page-catalogue .product-image-container {
+:where(.page-catalogue) .product-image-container {
   position: relative;
   cursor: pointer;
   flex-shrink: 0;
@@ -53,7 +54,7 @@
   overflow: hidden;
 }
 
-.page-catalogue .product-image {
+:where(.page-catalogue) .product-image {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -62,11 +63,11 @@
 }
 
 /* Placeholder for missing/broken images */
-.page-catalogue .product-image.error {
+:where(.page-catalogue) .product-image.error {
   background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
 }
 
-.page-catalogue .product-checkbox {
+:where(.page-catalogue) .product-checkbox {
   position: absolute;
   top: 15px;
   right: 15px;
@@ -76,7 +77,7 @@
   z-index: 10;
 }
 
-.page-catalogue .card-body {
+:where(.page-catalogue) .card-body {
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -84,40 +85,40 @@
   flex-grow: 1; /* Fill remaining space for equal height */
 }
 
-.page-catalogue .card-title {
+:where(.page-catalogue) .card-title {
   font-weight: 600;
   font-size: 1.05rem;
   margin-bottom: 0.25rem;
 }
 
-.page-catalogue .product-content {
+:where(.page-catalogue) .product-content {
   font-size: 0.85rem;
   color: #6c757d;
 }
 
-.page-catalogue .packing-info {
+:where(.page-catalogue) .packing-info {
   font-size: 0.8rem;
   font-weight: 500;
   color: #0d6efd;
 }
 
-.page-catalogue .card-price-amount {
+:where(.page-catalogue) .card-price-amount {
   font-size: 0.9rem !important;
   text-decoration: line-through;
   color: #6c757d !important;
 }
 
-.page-catalogue .card-price {
+:where(.page-catalogue) .card-price {
   font-size: 1.15rem !important;
   font-weight: 700;
   color: var(--bs-primary) !important;
 }
 
-.page-catalogue .quantity-selector {
+:where(.page-catalogue) .quantity-selector {
   width: clamp(100px, 20vw, 120px);
 }
 
-.page-catalogue .quantity-selector .input-group-text {
+:where(.page-catalogue) .quantity-selector .input-group-text {
   padding: 0.375rem 0.5rem;
   font-size: clamp(0.75rem, 2vw, 0.875rem);
 }
@@ -126,27 +127,27 @@
    Xiaomi Pad 7 Specific (800px width)
    ============================================= */
 @media (min-width: 768px) and (max-width: 850px) {
-  .page-catalogue .product-image-container {
+  :where(.page-catalogue) .product-image-container {
     height: 140px; /* Compact for Xiaomi Pad 7 */
   }
 
-  .page-catalogue .card-body {
+  :where(.page-catalogue) .card-body {
     padding: 0.75rem;
   }
 
-  .page-catalogue .card-title {
+  :where(.page-catalogue) .card-title {
     font-size: 0.95rem;
   }
 
-  .page-catalogue .product-content {
+  :where(.page-catalogue) .product-content {
     font-size: 0.8rem;
   }
 
-  .page-catalogue .card-price-amount {
+  :where(.page-catalogue) .card-price-amount {
     font-size: 0.85rem !important;
   }
 
-  .page-catalogue .card-price {
+  :where(.page-catalogue) .card-price {
     font-size: 1rem !important;
   }
 }
@@ -155,19 +156,19 @@
    General Tablet (851px - 991px)
    ============================================= */
 @media (max-width: 991.98px) and (min-width: 851px) {
-  .page-catalogue .product-image-container {
+  :where(.page-catalogue) .product-image-container {
     height: 160px;
   }
 
-  .page-catalogue .card-body {
+  :where(.page-catalogue) .card-body {
     padding: 0.875rem;
   }
 
-  .page-catalogue .card-title {
+  :where(.page-catalogue) .card-title {
     font-size: 1rem;
   }
 
-  .page-catalogue .product-content {
+  :where(.page-catalogue) .product-content {
     font-size: 0.8rem;
   }
 }
@@ -176,11 +177,11 @@
    Small Tablet / Large Mobile (576px - 767px)
    ============================================= */
 @media (max-width: 767.98px) and (min-width: 576px) {
-  .page-catalogue .product-image-container {
+  :where(.page-catalogue) .product-image-container {
     height: 160px;
   }
 
-  .page-catalogue .card-body {
+  :where(.page-catalogue) .card-body {
     padding: 0.875rem;
   }
 }
@@ -189,22 +190,22 @@
    Mobile (below 576px)
    ============================================= */
 @media (max-width: 575.98px) {
-  .page-catalogue .product-image-container {
+  :where(.page-catalogue) .product-image-container {
     height: 200px;
   }
 
-  .page-catalogue .card-body {
+  :where(.page-catalogue) .card-body {
     padding: 1rem;
   }
 
-  .page-catalogue .quantity-selector {
+  :where(.page-catalogue) .quantity-selector {
     width: 100%;
     max-width: 120px;
   }
 }
 /* --- HEADER & SEARCH SECTION START --- */
 
-.page-catalogue .catalog-header {
+:where(.page-catalogue) .catalog-header {
   background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%); /* Naya Gradient Background */
   padding: 2.5rem 1rem 1.5rem 1rem;
   border-bottom: 1px solid var(--brand-border);
@@ -212,7 +213,7 @@
 }
 
 /* Naya Floating Search Bar Style */
-.page-catalogue .search-wrapper {
+:where(.page-catalogue) .search-wrapper {
   position: relative;
   max-width: 550px;
   margin: 0 auto;
@@ -226,13 +227,13 @@
   align-items: center;
 }
 
-.page-catalogue .search-wrapper:focus-within {
+:where(.page-catalogue) .search-wrapper:focus-within {
   box-shadow: 0 8px 25px rgba(13, 110, 253, 0.15); /* Blue Glow jab click kare */
   border-color: rgba(13, 110, 253, 0.3);
   transform: translateY(-2px);
 }
 
-.page-catalogue .search-icon-box {
+:where(.page-catalogue) .search-icon-box {
   width: 45px;
   height: 45px;
   display: flex;
@@ -243,7 +244,7 @@
   margin-left: 5px;
 }
 
-.page-catalogue #search-input {
+:where(.page-catalogue) #search-input {
   border: none;
   background: transparent;
   height: 45px;
@@ -252,20 +253,20 @@
   box-shadow: none;
 }
 
-.page-catalogue #search-input:focus {
+:where(.page-catalogue) #search-input:focus {
   background: transparent;
   outline: none;
 }
 
 /* Naya PDF Button Area */
-.page-catalogue .action-area {
+:where(.page-catalogue) .action-area {
   margin-top: 1.5rem;
   display: flex;
   justify-content: center;
   gap: 15px;
 }
 
-.page-catalogue .btn-pdf-pill {
+:where(.page-catalogue) .btn-pdf-pill {
   background-color: #f0f7ff; /* Halka Blue Background */
   color: var(--bs-primary);
   border: 1px solid rgba(13, 110, 253, 0.2);
@@ -279,7 +280,7 @@
   text-decoration: none;
 }
 
-.page-catalogue .btn-pdf-pill:hover {
+:where(.page-catalogue) .btn-pdf-pill:hover {
   background-color: var(--bs-primary);
   color: white;
   box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
@@ -288,10 +289,10 @@
 
 /* Mobile ke liye adjustment */
 @media (max-width: 576px) {
-  .page-catalogue .catalog-header {
+  :where(.page-catalogue) .catalog-header {
     padding: 2rem 1rem;
   }
-  .page-catalogue .search-wrapper {
+  :where(.page-catalogue) .search-wrapper {
     width: 100%;
   }
 }
@@ -299,16 +300,16 @@
 /* --- HEADER SECTION END --- */
 
 /* --- POPULAR PRODUCT CARD STYLING --- */
-.page-catalogue .product-card.popular-card {
+:where(.page-catalogue) .product-card.popular-card {
   background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
   border: 2px solid #fbbf24;
   box-shadow: 0 4px 15px rgba(251, 191, 36, 0.25);
 }
-.page-catalogue .product-card.popular-card:hover {
+:where(.page-catalogue) .product-card.popular-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 25px rgba(251, 191, 36, 0.35);
 }
-.page-catalogue .popular-badge {
+:where(.page-catalogue) .popular-badge {
   position: absolute;
   top: 10px;
   left: 10px;
@@ -324,16 +325,16 @@
   z-index: 10;
   box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
 }
-.page-catalogue .popular-badge :is(i, svg) {
+:where(.page-catalogue) .popular-badge :is(i, svg) {
   font-size: 0.7rem;
 }
 /* --- END POPULAR PRODUCT CARD STYLING --- */
 
-.page-catalogue .product-card:hover {
+:where(.page-catalogue) .product-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
 }
-.page-catalogue .floating-order-btn {
+:where(.page-catalogue) .floating-order-btn {
   position: fixed;
   bottom: 30px;
   right: 30px;
@@ -344,10 +345,10 @@
   padding: 0.8rem 1.5rem;
   display: none;
 }
-.page-catalogue .floating-order-btn.visible {
+:where(.page-catalogue) .floating-order-btn.visible {
   display: flex;
 }
-.page-catalogue .item-count-badge {
+:where(.page-catalogue) .item-count-badge {
   position: absolute;
   top: -8px;
   right: -8px;
@@ -362,21 +363,21 @@
   font-weight: 600;
   border: 2px solid white;
 }
-.page-catalogue .modal-content {
+:where(.page-catalogue) .modal-content {
   border-radius: 1rem;
   border: none;
 }
-.page-catalogue .modal-header {
+:where(.page-catalogue) .modal-header {
   background-color: var(--brand-secondary);
   border-bottom: none;
   padding: 1.5rem;
 }
-.page-catalogue .modal-title {
+:where(.page-catalogue) .modal-title {
   font-weight: 600;
 }
 
 /* --- CATEGORY FILTER BAR --- */
-.page-catalogue .filter-bar {
+:where(.page-catalogue) .filter-bar {
   display: flex;
   gap: 10px;
   padding: 0.75rem 0;
@@ -384,10 +385,10 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none; /* Firefox */
 }
-.page-catalogue .filter-bar::-webkit-scrollbar {
+:where(.page-catalogue) .filter-bar::-webkit-scrollbar {
   display: none;
 }
-.page-catalogue .filter-pill {
+:where(.page-catalogue) .filter-pill {
   flex-shrink: 0;
   padding: 6px 18px;
   border-radius: 30px;
@@ -401,29 +402,29 @@
   white-space: nowrap;
   user-select: none;
 }
-.page-catalogue .filter-pill:hover {
+:where(.page-catalogue) .filter-pill:hover {
   border-color: rgba(13, 110, 253, 0.4);
   color: var(--bs-primary);
   background: #f0f7ff;
 }
-.page-catalogue .filter-pill.active {
+:where(.page-catalogue) .filter-pill.active {
   background: var(--bs-primary);
   color: #fff;
   border-color: var(--bs-primary);
   box-shadow: 0 2px 8px rgba(13, 110, 253, 0.25);
 }
-.page-catalogue .filter-section {
+:where(.page-catalogue) .filter-section {
   max-width: 900px;
   margin: 0 auto;
   padding: 0 1rem;
 }
-.page-catalogue .empty-state {
+:where(.page-catalogue) .empty-state {
   display: none;
   text-align: center;
   padding: 3rem 1rem;
   color: #6c757d;
 }
-.page-catalogue .empty-state :is(i, svg) {
+:where(.page-catalogue) .empty-state :is(i, svg) {
   font-size: 2.5rem;
   margin-bottom: 0.75rem;
   color: #adb5bd;

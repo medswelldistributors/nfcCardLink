@@ -1,8 +1,9 @@
-/* Admin styles (brief 3.1), each block copied verbatim from the legacy file named above it.
+/* Admin styles (brief 3.1), each block copied verbatim from the legacy file named above it, scoped with
+   :where(.page-…) so every old rule keeps its old priority against Bootstrap.
    Only change: font-family "Poppins" → the self-hosted next/font variable.
-   .page-admin       wraps the admin layout (navbar + page)
-   .page-admin-add / -update / -help   wrap one page's own styles
-   .page-login       wraps /login */
+   :where(.page-admin)       wraps the admin layout (navbar + page)
+   :where(.page-admin-add) / -update / -help   wrap one page's own styles
+   :where(.page-login)       wraps /login */
 
 /* ===== legacy/admin.css ===== */
 /* =============================================
@@ -13,7 +14,7 @@
  * Spacing Variables
  * Use existing Bootstrap grid system, add custom spacing utilities
  */
-.page-admin {
+:where(.page-admin) {
   /* Container Spacing */
   --sp-container-y: 2rem;
   --sp-container-y-mobile: 1.25rem;
@@ -33,7 +34,7 @@
 /* =============================================
    Main Container Spacing
    ============================================= */
-.page-admin .admin-main {
+:where(.page-admin) .admin-main {
   padding-top: var(--sp-container-y);
   padding-bottom: var(--sp-container-y);
 }
@@ -41,19 +42,19 @@
 /* =============================================
    Card Padding Consistency
    ============================================= */
-.page-admin .admin-card {
+:where(.page-admin) .admin-card {
   padding: var(--sp-card-padding) !important;
 }
 
 /* =============================================
    Form Field Spacing
    ============================================= */
-.page-admin .sp-form-group {
+:where(.page-admin) .sp-form-group {
   margin-bottom: var(--sp-form-gap);
 }
 
 /* Improved row gaps for form layouts */
-.page-admin .sp-form-row {
+:where(.page-admin) .sp-form-row {
   --bs-gutter-y: var(--sp-form-gap);
   --bs-gutter-x: 1rem;
 }
@@ -61,11 +62,11 @@
 /* =============================================
    Section Dividers & Gaps
    ============================================= */
-.page-admin .sp-section {
+:where(.page-admin) .sp-section {
   margin-bottom: var(--sp-section-gap);
 }
 
-.page-admin .sp-section-divider {
+:where(.page-admin) .sp-section-divider {
   border-top: 2px solid #e9ecef;
   margin: var(--sp-section-gap) 0;
 }
@@ -73,7 +74,7 @@
 /* =============================================
    Button Groups Spacing
    ============================================= */
-.page-admin .sp-btn-group {
+:where(.page-admin) .sp-btn-group {
   margin-top: var(--sp-form-gap);
   gap: 0.75rem;
 }
@@ -82,39 +83,39 @@
    Mobile Responsiveness
    ============================================= */
 @media (max-width: 767.98px) {
-  .page-admin .admin-main {
+  :where(.page-admin) .admin-main {
     padding-top: var(--sp-container-y-mobile);
     padding-bottom: var(--sp-container-y-mobile);
   }
   
-  .page-admin .admin-card {
+  :where(.page-admin) .admin-card {
     padding: var(--sp-card-padding-mobile) !important;
     border-radius: 10px;
   }
   
-  .page-admin .sp-form-group {
+  :where(.page-admin) .sp-form-group {
     margin-bottom: var(--sp-form-gap-mobile);
   }
   
   /* Improve touch targets on mobile */
-  .page-admin .form-control,
-.page-admin .form-select {
+  :where(.page-admin) .form-control,
+:where(.page-admin) .form-select {
     min-height: 44px;
     font-size: 16px; /* Prevents iOS zoom on focus */
   }
   
   /* Stack buttons on mobile */
-  .page-admin .sp-btn-group {
+  :where(.page-admin) .sp-btn-group {
     flex-direction: column;
   }
   
-  .page-admin .sp-btn-group .btn {
+  :where(.page-admin) .sp-btn-group .btn {
     width: 100%;
   }
 }
 
 @media (max-width: 575.98px) {
-  .page-admin .admin-card {
+  :where(.page-admin) .admin-card {
     padding: 1rem !important;
     margin-left: -0.5rem;
     margin-right: -0.5rem;
@@ -122,7 +123,7 @@
   }
   
   /* Full width cards on small mobile */
-  .page-admin .admin-main .row {
+  :where(.page-admin) .admin-main .row {
     margin-left: 0;
     margin-right: 0;
   }
@@ -131,7 +132,7 @@
 /* =============================================
    Alert & Toast Spacing
    ============================================= */
-.page-admin .sp-alert {
+:where(.page-admin) .sp-alert {
   margin-bottom: var(--sp-form-gap);
   padding: 0.875rem 1rem;
 }
@@ -139,7 +140,7 @@
 /* =============================================
    List Items Spacing
    ============================================= */
-.page-admin .sp-list-item {
+:where(.page-admin) .sp-list-item {
   padding: 0.875rem 1rem;
   margin-bottom: 0.5rem;
 }
@@ -147,7 +148,7 @@
 /* =============================================
    Preview/Visualizer Areas
    ============================================= */
-.page-admin .sp-preview-area {
+:where(.page-admin) .sp-preview-area {
   padding: 1rem;
   margin-top: 0.5rem;
   margin-bottom: var(--sp-form-gap);
@@ -156,14 +157,14 @@
 /* =============================================
    Back Links & Footer Links
    ============================================= */
-.page-admin .sp-back-link {
+:where(.page-admin) .sp-back-link {
   margin-top: var(--sp-section-gap);
   padding: 0.5rem 0;
 }
 
 
 /* ===== legacy/addProduct.html <style>: variables, body, navbar, admin card (shared by the admin pages) ===== */
-.page-admin {
+:where(.page-admin) {
   --brand-primary: #0d2c54;
   --brand-secondary: #21b2a6;
   --brand-bg: #f8f9fa;
@@ -171,7 +172,7 @@
   --line-height: 24px; /* Textarea line height fix */
 }
 
-.page-admin {
+:where(.page-admin) {
   font-family: var(--font-poppins), sans-serif;
   background-color: var(--brand-bg);
   color: var(--brand-text);
@@ -181,7 +182,7 @@
 }
 
 /* Admin Navigation Bar */
-.page-admin .admin-navbar {
+:where(.page-admin) .admin-navbar {
   background: #ffffff;
   border-bottom: 1px solid #e9ecef;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
@@ -191,21 +192,21 @@
   transition: all 0.3s ease;
 }
 
-.page-admin .admin-navbar.scrolled {
+:where(.page-admin) .admin-navbar.scrolled {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
-.page-admin .navbar-brand {
+:where(.page-admin) .navbar-brand {
   font-weight: 700;
   color: var(--brand-primary) !important;
   font-size: 1.5rem;
 }
 
-.page-admin .navbar-brand:hover {
+:where(.page-admin) .navbar-brand:hover {
   color: var(--brand-secondary) !important;
 }
 
-.page-admin .navbar-nav .nav-link {
+:where(.page-admin) .navbar-nav .nav-link {
   color: var(--brand-text);
   font-weight: 500;
   padding: 0.75rem 1rem;
@@ -215,18 +216,18 @@
   position: relative;
 }
 
-.page-admin .navbar-nav .nav-link:hover {
+:where(.page-admin) .navbar-nav .nav-link:hover {
   color: var(--brand-secondary);
   background-color: rgba(33, 178, 166, 0.1);
 }
 
-.page-admin .navbar-nav .nav-link.active {
+:where(.page-admin) .navbar-nav .nav-link.active {
   color: var(--brand-secondary);
   background-color: rgba(33, 178, 166, 0.15);
   font-weight: 600;
 }
 
-.page-admin .navbar-nav .nav-link.active::after {
+:where(.page-admin) .navbar-nav .nav-link.active::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -239,7 +240,7 @@
 }
 
 /* Hamburger Menu */
-.page-admin .navbar-toggler {
+:where(.page-admin) .navbar-toggler {
   border: 2px solid var(--brand-primary);
   padding: 0.5rem;
   border-radius: 8px;
@@ -253,18 +254,18 @@
   min-height: 44px;
 }
 
-.page-admin .navbar-toggler:hover {
+:where(.page-admin) .navbar-toggler:hover {
   background-color: var(--brand-primary);
   border-color: var(--brand-primary);
   color: white;
 }
 
-.page-admin .navbar-toggler:focus {
+:where(.page-admin) .navbar-toggler:focus {
   outline: none;
   box-shadow: 0 0 0 3px rgba(33, 178, 166, 0.25);
 }
 
-.page-admin .navbar-toggler-icon {
+:where(.page-admin) .navbar-toggler-icon {
   width: 1.5em;
   height: 1.5em;
   display: flex !important;
@@ -274,7 +275,7 @@
   background: transparent !important;
 }
 
-.page-admin .navbar-toggler-icon :is(i, svg) {
+:where(.page-admin) .navbar-toggler-icon :is(i, svg) {
   font-size: 1.2em;
   line-height: 1;
   color: inherit;
@@ -282,7 +283,7 @@
 
 /* Mobile Menu */
 @media (max-width: 991.98px) {
-  .page-admin .navbar-collapse {
+  :where(.page-admin) .navbar-collapse {
     background: #ffffff;
     border-radius: 0 0 12px 12px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
@@ -290,22 +291,22 @@
     padding: 1rem 0;
   }
 
-  .page-admin .navbar-nav .nav-link {
+  :where(.page-admin) .navbar-nav .nav-link {
     margin: 0.25rem 1rem;
     padding: 0.75rem 1rem;
   }
 
-  .page-admin .navbar-nav .nav-link.active::after {
+  :where(.page-admin) .navbar-nav .nav-link.active::after {
     display: none;
   }
 }
 
 /* Animation for mobile menu */
-.page-admin .navbar-collapse.collapsing {
+:where(.page-admin) .navbar-collapse.collapsing {
   transition: height 0.3s ease;
 }
 
-.page-admin .admin-card {
+:where(.page-admin) .admin-card {
   background: #ffffff;
   border: none;
   border-radius: 12px;
@@ -316,11 +317,11 @@
 
 /* ===== legacy/addProduct.html <style>: page-specific ===== */
 /* --- NOTEBOOK STYLE TEXTAREA --- */
-.page-admin-add .textarea-wrapper {
+:where(.page-admin-add) .textarea-wrapper {
   position: relative;
 }
 
-.page-admin-add .custom-textarea {
+:where(.page-admin-add) .custom-textarea {
   background-color: #fcfdff;
   /* Notebook lines effect using gradient */
   background-image: linear-gradient(transparent, transparent 23px, #e9ecef 23px, #e9ecef 24px, transparent 24px);
@@ -340,14 +341,14 @@
   color: #333;
 }
 
-.page-admin-add .custom-textarea:focus {
+:where(.page-admin-add) .custom-textarea:focus {
   border-color: var(--brand-secondary);
   box-shadow: none;
   outline: none;
 }
 
 /* Paste Button */
-.page-admin-add .btn-paste-float {
+:where(.page-admin-add) .btn-paste-float {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -364,14 +365,14 @@
   z-index: 5;
   transition: 0.2s;
 }
-.page-admin-add .btn-paste-float:hover {
+:where(.page-admin-add) .btn-paste-float:hover {
   background-color: var(--brand-secondary);
   color: white;
 }
 
 /* --- LIVE PREVIEW STYLES --- */
 /* Jab naya Product shuru ho (#1, #2...) */
-.page-admin-add .preview-product-head {
+:where(.page-admin-add) .preview-product-head {
   background-color: #d1e7dd; /* Darker Green */
   color: #0f5132;
   border-left: 4px solid #198754;
@@ -379,7 +380,7 @@
 }
 
 /* Product ki detail lines (Description etc.) */
-.page-admin-add .preview-product-detail {
+:where(.page-admin-add) .preview-product-detail {
   background-color: #f1f8f5; /* Light Green */
   color: #555;
   border-left: 4px solid transparent; /* Align karne ke liye */
@@ -388,7 +389,7 @@
 }
 
 /* Empty Separator */
-.page-admin-add .preview-separator {
+:where(.page-admin-add) .preview-separator {
   background-color: #f8d7da;
   color: #842029;
   border: 1px solid #f5c2c7;
@@ -398,7 +399,7 @@
   height: 25px; /* Patla bar */
 }
 
-.page-admin-add .badge-number {
+:where(.page-admin-add) .badge-number {
   background: #198754;
   color: white;
   border-radius: 4px;
@@ -407,13 +408,13 @@
   font-size: 0.75rem;
 }
 
-.page-admin-add .preview-data {
+:where(.page-admin-add) .preview-data {
   background-color: #d1e7dd;
   color: #0f5132;
   border-left: 3px solid #198754;
 }
 
-.page-admin-add .preview-empty {
+:where(.page-admin-add) .preview-empty {
   background-color: #f8d7da;
   color: #842029;
   border-left: 3px solid #dc3545;
@@ -421,7 +422,7 @@
   opacity: 0.8;
 }
 
-.page-admin-add .line-num {
+:where(.page-admin-add) .line-num {
   font-weight: bold;
   margin-right: 10px;
   opacity: 0.5;
@@ -429,12 +430,12 @@
 }
 
 /* Alert & Layout */
-.page-admin-add .alert-custom {
+:where(.page-admin-add) .alert-custom {
   display: none;
   align-items: center;
   border-radius: 10px;
 }
-.page-admin-add .loading-overlay {
+:where(.page-admin-add) .loading-overlay {
   display: none; /* Hidden by default */
   position: absolute;
   top: 0;
@@ -450,7 +451,7 @@
 
 /* ===== legacy/updateProduct.html <style>: page-specific ===== */
 /* Search Section */
-.page-admin-update .search-wrapper {
+:where(.page-admin-update) .search-wrapper {
   position: relative;
   background: #fff;
   border-radius: 50px;
@@ -461,12 +462,12 @@
   align-items: center;
 }
 
-.page-admin-update .search-wrapper:focus-within {
+:where(.page-admin-update) .search-wrapper:focus-within {
   box-shadow: 0 8px 25px rgba(33, 178, 166, 0.15);
   border-color: var(--brand-secondary);
 }
 
-.page-admin-update .search-icon-box {
+:where(.page-admin-update) .search-icon-box {
   width: 45px;
   height: 45px;
   display: flex;
@@ -477,7 +478,7 @@
   margin-left: 5px;
 }
 
-.page-admin-update #search-input {
+:where(.page-admin-update) #search-input {
   border: none;
   background: transparent;
   height: 45px;
@@ -485,13 +486,13 @@
   box-shadow: none;
 }
 
-.page-admin-update #search-input:focus {
+:where(.page-admin-update) #search-input:focus {
   background: transparent;
   outline: none;
 }
 
 /* Product List */
-.page-admin-update .product-item {
+:where(.page-admin-update) .product-item {
   padding: 12px 15px;
   border: 1px solid #e9ecef;
   border-radius: 10px;
@@ -503,41 +504,41 @@
   align-items: center;
 }
 
-.page-admin-update .product-item:hover {
+:where(.page-admin-update) .product-item:hover {
   background: #f0f9f8;
   border-color: var(--brand-secondary);
 }
 
-.page-admin-update .product-item.selected {
+:where(.page-admin-update) .product-item.selected {
   background: #d1f2ef;
   border-color: var(--brand-secondary);
   border-width: 2px;
 }
 
-.page-admin-update .product-item .product-name {
+:where(.page-admin-update) .product-item .product-name {
   font-weight: 600;
   color: var(--brand-primary);
 }
 
-.page-admin-update .product-item .product-rate {
+:where(.page-admin-update) .product-item .product-rate {
   color: var(--brand-secondary);
   font-weight: 600;
 }
 
 /* Form Styling */
-.page-admin-update .form-label {
+:where(.page-admin-update) .form-label {
   font-weight: 500;
   color: var(--brand-primary);
   font-size: 0.9rem;
 }
 
-.page-admin-update .form-control:focus {
+:where(.page-admin-update) .form-control:focus {
   border-color: var(--brand-secondary);
   box-shadow: 0 0 0 3px rgba(33, 178, 166, 0.1);
 }
 
 /* Toast Styles */
-.page-admin-update .toast-container {
+:where(.page-admin-update) .toast-container {
   position: fixed;
   top: 20px;
   right: 20px;
@@ -545,7 +546,7 @@
   max-width: 400px;
 }
 
-.page-admin-update .toast-custom {
+:where(.page-admin-update) .toast-custom {
   display: none;
   align-items: center;
   border-radius: 12px;
@@ -554,25 +555,25 @@
   animation: toastSlideIn 0.3s ease-out;
 }
 
-.page-admin-update .toast-success-custom {
+:where(.page-admin-update) .toast-success-custom {
   background: linear-gradient(135deg, #d1e7dd, #c3e6cb);
   border: 1px solid #a3cfbb;
   color: #0f5132;
 }
 
-.page-admin-update .toast-error-custom {
+:where(.page-admin-update) .toast-error-custom {
   background: linear-gradient(135deg, #f8d7da, #f5c2c7);
   border: 1px solid #f1aeb5;
   color: #721c24;
 }
 
-.page-admin-update .toast-warning-custom {
+:where(.page-admin-update) .toast-warning-custom {
   background: linear-gradient(135deg, #fff3cd, #ffeaa7);
   border: 1px solid #ffeaa7;
   color: #856404;
 }
 
-.page-admin-update .toast-info-custom {
+:where(.page-admin-update) .toast-info-custom {
   background: linear-gradient(135deg, #d1ecf1, #bee5eb);
   border: 1px solid #abdde5;
   color: #0c5460;
@@ -601,7 +602,7 @@
 }
 
 /* Loading Overlay */
-.page-admin-update .loading-overlay {
+:where(.page-admin-update) .loading-overlay {
   display: none;
   position: absolute;
   top: 0;
@@ -616,7 +617,7 @@
 }
 
 /* Popular Badge */
-.page-admin-update .badge-popular {
+:where(.page-admin-update) .badge-popular {
   background: linear-gradient(135deg, #fbbf24, #f59e0b);
   color: white;
   font-size: 0.7rem;
@@ -625,13 +626,13 @@
 }
 
 /* Scroll area for products */
-.page-admin-update .products-scroll {
+:where(.page-admin-update) .products-scroll {
   max-height: 300px;
   overflow-y: auto;
 }
 
 /* Section dividers */
-.page-admin-update .section-divider {
+:where(.page-admin-update) .section-divider {
   border-top: 2px solid #e9ecef;
   margin: 1.5rem 0;
 }
@@ -639,7 +640,7 @@
 
 /* ===== legacy/help.html <style>: page-specific (its navbar rules are the shared ones above) ===== */
 /* Help Card Styling */
-.page-admin-help .help-card {
+:where(.page-admin-help) .help-card {
   background: #ffffff;
   border: none;
   border-radius: 16px;
@@ -647,7 +648,7 @@
   margin-bottom: 1.5rem;
 }
 
-.page-admin-help .help-card-header {
+:where(.page-admin-help) .help-card-header {
   background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
   color: white;
   padding: 1.25rem 1.5rem;
@@ -656,11 +657,11 @@
   font-size: 1.1rem;
 }
 
-.page-admin-help .help-card-body {
+:where(.page-admin-help) .help-card-body {
   padding: 1.5rem;
 }
 
-.page-admin-help .step-number {
+:where(.page-admin-help) .step-number {
   background: var(--brand-secondary);
   color: white;
   width: 30px;
@@ -675,7 +676,7 @@
   flex-shrink: 0;
 }
 
-.page-admin-help .step-item {
+:where(.page-admin-help) .step-item {
   display: flex;
   align-items: flex-start;
   margin-bottom: 1rem;
@@ -685,7 +686,7 @@
   border-left: 4px solid var(--brand-secondary);
 }
 
-.page-admin-help .tip-box {
+:where(.page-admin-help) .tip-box {
   background: linear-gradient(135deg, #fff3cd, #ffeaa7);
   border: 1px solid #ffc107;
   border-radius: 10px;
@@ -693,11 +694,11 @@
   margin-top: 1rem;
 }
 
-.page-admin-help .tip-box :is(i, svg) {
+:where(.page-admin-help) .tip-box :is(i, svg) {
   color: #ffc107;
 }
 
-.page-admin-help .warning-box {
+:where(.page-admin-help) .warning-box {
   background: linear-gradient(135deg, #f8d7da, #f5c6cb);
   border: 1px solid #dc3545;
   border-radius: 10px;
@@ -705,11 +706,11 @@
   margin-top: 1rem;
 }
 
-.page-admin-help .warning-box :is(i, svg) {
+:where(.page-admin-help) .warning-box :is(i, svg) {
   color: #dc3545;
 }
 
-.page-admin-help .code-block {
+:where(.page-admin-help) .code-block {
   background: #2d3436;
   color: #dfe6e9;
   padding: 1rem;
@@ -721,16 +722,16 @@
   margin: 1rem 0;
 }
 
-.page-admin-help .field-table {
+:where(.page-admin-help) .field-table {
   font-size: 0.9rem;
 }
 
-.page-admin-help .field-table th {
+:where(.page-admin-help) .field-table th {
   background: var(--brand-primary);
   color: white;
 }
 
-.page-admin-help .badge-required {
+:where(.page-admin-help) .badge-required {
   background: #dc3545;
   color: white;
   font-size: 0.7rem;
@@ -738,7 +739,7 @@
   border-radius: 20px;
 }
 
-.page-admin-help .badge-optional {
+:where(.page-admin-help) .badge-optional {
   background: #6c757d;
   color: white;
   font-size: 0.7rem;
@@ -746,7 +747,7 @@
   border-radius: 20px;
 }
 
-.page-admin-help .page-header {
+:where(.page-admin-help) .page-header {
   background: linear-gradient(135deg, var(--brand-primary), #1a4a7c);
   color: white;
   padding: 2rem;
@@ -754,7 +755,7 @@
   margin-bottom: 2rem;
 }
 
-.page-admin-help .toc-link {
+:where(.page-admin-help) .toc-link {
   display: block;
   padding: 0.5rem 1rem;
   color: var(--brand-text);
@@ -764,7 +765,7 @@
   transition: all 0.2s;
 }
 
-.page-admin-help .toc-link:hover {
+:where(.page-admin-help) .toc-link:hover {
   background: rgba(33, 178, 166, 0.15);
   color: var(--brand-secondary);
 }
@@ -772,7 +773,7 @@
 
 
 /* ===== legacy/login.html <style> ===== */
-.page-login {
+:where(.page-login) {
   --brand-primary: #0d2c54; /* Deep Blue */
   --brand-secondary: #21b2a6; /* Teal */
   --brand-bg: #f8f9fa;
@@ -780,7 +781,7 @@
   --card-radius: 12px;
 }
 
-.page-login {
+:where(.page-login) {
   font-family: var(--font-poppins), sans-serif;
   background-color: var(--brand-bg);
   color: var(--brand-text);
@@ -790,7 +791,7 @@
 }
 
 /* Center the Login Card */
-.page-login .main-content {
+:where(.page-login) .main-content {
   flex: 1;
   display: flex;
   align-items: center;
@@ -798,7 +799,7 @@
   padding: 2rem 1rem;
 }
 
-.page-login .login-card {
+:where(.page-login) .login-card {
   background: #ffffff;
   border: none;
   border-radius: var(--card-radius);
@@ -809,59 +810,59 @@
   transition: transform 0.3s ease;
 }
 
-.page-login .login-header {
+:where(.page-login) .login-header {
   background-color: var(--brand-primary);
   padding: 2rem 1.5rem;
   text-align: center;
   color: white;
 }
 
-.page-login .login-header h2 {
+:where(.page-login) .login-header h2 {
   font-weight: 700;
   margin-bottom: 0.5rem;
   font-size: 1.75rem;
 }
 
-.page-login .login-body {
+:where(.page-login) .login-body {
   padding: 2rem;
 }
 
 /* Form Styling */
-.page-login .form-label {
+:where(.page-login) .form-label {
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--brand-primary);
 }
 
-.page-login .input-group-text {
+:where(.page-login) .input-group-text {
   background-color: #f8f9fa;
   border-color: #dee2e6;
   color: var(--brand-secondary);
 }
 
-.page-login .form-control {
+:where(.page-login) .form-control {
   padding: 0.75rem 1rem;
   border-color: #dee2e6;
   font-size: 0.95rem;
 }
 
-.page-login .form-control:focus {
+:where(.page-login) .form-control:focus {
   border-color: var(--brand-secondary);
   box-shadow: 0 0 0 4px rgba(33, 178, 166, 0.1);
   z-index: 1;
 }
 
-.page-login .password-toggle {
+:where(.page-login) .password-toggle {
   cursor: pointer;
   color: #6c757d;
   transition: color 0.2s;
 }
-.page-login .password-toggle:hover {
+:where(.page-login) .password-toggle:hover {
   color: var(--brand-primary);
 }
 
 /* Button Styling */
-.page-login .btn-login {
+:where(.page-login) .btn-login {
   background-color: var(--brand-primary);
   color: white;
   border: none;
@@ -873,32 +874,32 @@
   width: 100%;
 }
 
-.page-login .btn-login:hover {
+:where(.page-login) .btn-login:hover {
   background-color: #0a2342;
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(13, 44, 84, 0.3);
 }
 
-.page-login .btn-login:disabled {
+:where(.page-login) .btn-login:disabled {
   background-color: #6c757d;
   cursor: not-allowed;
   transform: none;
 }
 
 /* Alert Styling */
-.page-login .alert-custom {
+:where(.page-login) .alert-custom {
   display: none; /* Hidden by default */
   font-size: 0.9rem;
   border-radius: 8px;
   margin-bottom: 1.5rem;
 }
 
-.page-login .footer-link {
+:where(.page-login) .footer-link {
   color: var(--brand-secondary);
   text-decoration: none;
   font-size: 0.85rem;
   font-weight: 500;
 }
-.page-login .footer-link:hover {
+:where(.page-login) .footer-link:hover {
   text-decoration: underline;
 }
