@@ -2,6 +2,7 @@
 // never from a "use client" file: it reads the file system.
 import fs from "node:fs";
 import path from "node:path";
+import { fitTitle, fullTitle, productTitle } from "@/lib/seo";
 import { PAGE_SIZE } from "@/lib/site";
 import { byteCompare } from "./normalize";
 import type { CatalogueFile, CategoryKey, Company, Product } from "./types";
@@ -46,3 +47,23 @@ export const companyBySlug = (slug: string) => companies().find((c) => c.slug ==
 
 export const pageCount = (list: Product[]) => Math.max(1, Math.ceil(list.length / PAGE_SIZE));
 export const pageOf = (list: Product[], n: number) => list.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE);
+
+// ---- product titles: unique across the site (9.3) ----
+let titleCache: Map<string, { title: string; absolute: boolean }> | null = null;
+
+/** The fitted <title> for a product. A title shared by two products gets the id prefix of the newer one. */
+export function productTitleFor(p: Product) {
+  if (!titleCache) {
+    titleCache = new Map();
+    const used = new Set<string>();
+    // oldest first, so the product that owns the plain slug also owns the plain title
+    const order = [...all()].sort((a, b) => byteCompare(a.createdAt ?? "", b.createdAt ?? "") || byteCompare(a.id, b.id));
+    for (const x of order) {
+      let t = fitTitle(productTitle(x));
+      if (used.has(fullTitle(t))) t = fitTitle(`${productTitle(x)} (${x.id.slice(0, 6).toLowerCase()})`);
+      used.add(fullTitle(t));
+      titleCache.set(x.id, t);
+    }
+  }
+  return titleCache.get(p.id)!;
+}

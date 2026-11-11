@@ -480,3 +480,127 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 380px;
 }
+
+/* ----- product page ----- */
+.page-catalogue .product-breadcrumb {
+  --bs-breadcrumb-divider: "›";
+  font-size: 0.875rem;
+}
+.page-catalogue .product-hero {
+  border: 1px solid var(--brand-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.page-catalogue .product-hero.popular-card {
+  border: 2px solid #fbbf24;
+}
+.page-catalogue .product-hero-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.page-catalogue .product-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  padding: 1rem;
+  background-color: #fff;
+}
+.page-catalogue .product-title {
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--brand-text);
+}
+.page-catalogue .popular-badge-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.page-catalogue .product-facts th {
+  width: 35%;
+  font-weight: 600;
+  color: #6c757d;
+}
+.page-catalogue .product-price-note {
+  color: #856404;
+}
+.page-catalogue .related-heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.page-catalogue .related-card {
+  border: 1px solid var(--brand-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.page-catalogue .related-card.popular-card {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+  border: 2px solid #fbbf24;
+}
+.page-catalogue .related-image {
+  height: 120px;
+  background-color: #fff;
+}
+.page-catalogue .related-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.page-catalogue .related-title a,
+.page-catalogue .company-list a,
+.page-catalogue .back-link {
+  color: inherit;
+  text-decoration: none;
+}
+.page-catalogue .related-title a:hover,
+.page-catalogue .company-list a:hover,
+.page-catalogue .back-link:hover {
+  text-decoration: underline;
+}
+.page-catalogue .related-rate {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bs-primary);
+}
+
+/* ----- companies ----- */
+.page-catalogue .company-letter {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--bs-primary);
+  border-bottom: 1px solid var(--brand-border);
+  padding-bottom: 0.25rem;
+}
+.page-catalogue .company-list {
+  columns: 1;
+  column-gap: 2rem;
+}
+@media (min-width: 576px) {
+  .page-catalogue .company-list {
+    columns: 2;
+  }
+}
+@media (min-width: 992px) {
+  .page-catalogue .company-list {
+    columns: 3;
+  }
+}
+.page-catalogue .company-list li {
+  break-inside: avoid;
+  padding: 0.2rem 0;
+}

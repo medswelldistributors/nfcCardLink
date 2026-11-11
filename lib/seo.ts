@@ -49,10 +49,26 @@ export function clip(text: string, max = 160) {
 
 // ---------- products (6.2) ----------
 
+const hasText = (s: string) => /[a-z0-9]/i.test(s);
+
+/** The brief's formula: "<name>[ <mg>] – <company>". A placeholder strength like "-" is left out. */
 export function productTitle(p: Product) {
-  const mg = p.mg && !p.name.toLowerCase().includes(p.mg.toLowerCase()) ? ` ${p.mg}` : "";
-  return `${p.name}${mg} – ${p.companyName}`;
+  const mg = p.mg && hasText(p.mg) && !p.name.toLowerCase().includes(p.mg.toLowerCase()) ? ` ${p.mg}` : "";
+  const company = p.companyName.trim() ? ` – ${p.companyName.trim()}` : "";
+  return `${p.name.trim()}${mg}${company}`.replace(/\s+/g, " ");
 }
+
+/**
+ * 9.3 wants a 20–70 character <title>. Keep the " | MedsWell Distributors" suffix when it fits,
+ * otherwise drop it, otherwise cut the title at a word.
+ */
+export function fitTitle(base: string): { title: string; absolute: boolean } {
+  if ((base + TITLE_SUFFIX).length <= 70) return { title: base, absolute: false };
+  if (base.length <= 70) return { title: base, absolute: true };
+  return { title: clip(base, 70), absolute: true };
+}
+
+export const fullTitle = (t: { title: string; absolute: boolean }) => (t.absolute ? t.title : `${t.title}${TITLE_SUFFIX}`);
 
 export function productDescription(p: Product) {
   const main = `${p.name} (${p.content}) ${p.form} by ${p.companyName}.${p.mrp ? ` MRP ₹${p.mrp}.` : ""}`;
