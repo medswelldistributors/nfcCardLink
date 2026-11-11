@@ -324,7 +324,7 @@
   z-index: 10;
   box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
 }
-.page-catalogue .popular-badge i {
+.page-catalogue .popular-badge :is(i, svg) {
   font-size: 0.7rem;
 }
 /* --- END POPULAR PRODUCT CARD STYLING --- */
@@ -423,9 +423,60 @@
   padding: 3rem 1rem;
   color: #6c757d;
 }
-.page-catalogue .empty-state i {
+.page-catalogue .empty-state :is(i, svg) {
   font-size: 2.5rem;
   margin-bottom: 0.75rem;
   color: #adb5bd;
 }
 /* --- END CATEGORY FILTER BAR --- */
+
+/* =====================================================================================================
+   NEW (not in the legacy CSS): rules the new markup needs. Kept small; the look stays the old one.
+   ===================================================================================================== */
+
+/* The ±5% note: the old inline style had "display: flex !important", which React cannot write inline. */
+.page-catalogue .price-note {
+  background-color: #fff9db;
+  color: #856404;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex !important;
+  max-width: fit-content;
+}
+
+/* Pills are links now (they were buttons). */
+.page-catalogue a.filter-pill {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* Card title is a link to the product page; it keeps the old plain-text look. */
+.page-catalogue .card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.page-catalogue .card-title a:hover,
+.page-catalogue .card-title a:focus-visible {
+  text-decoration: underline;
+}
+
+/* The image opens the quick view; a button makes that reachable by keyboard. */
+.page-catalogue .quick-view-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.page-catalogue .quick-view-btn:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: -2px;
+}
+
+/* Long lists: let the browser skip work for cards that are off screen. */
+.page-catalogue .product-col {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}

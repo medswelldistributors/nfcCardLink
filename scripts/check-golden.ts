@@ -57,6 +57,77 @@ section("order", async () => {
   return `${docs.length} products`;
 });
 
+/* ===================================================================================================
+   message — the WhatsApp text and URL must be byte-identical to legacy/product.js for the same cart
+   =================================================================================================== */
+section("message", async () => {
+  const { buildOrderMessage, whatsappUrl, addItem, updateItem } = await import("../lib/cart");
+  type Details = { quantity: number; unit: string };
+
+  // ---- OLD (verbatim from legacy/product.js, submit-order-btn click handler) ----
+  function oldMessage(selectedProducts: { forEach: (cb: (details: Details, productName: string) => void) => void }) {
+    let message = "Hello MedsWell! I would like to place an order for:\n\n";
+    selectedProducts.forEach((details, productName) => {
+      message += `- ${productName}: ${details.quantity} ${details.unit}(s)\n`;
+    });
+    const whatsappNumber = "919904685222";
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    return { message, whatsappURL };
+  }
+  // ---- end OLD ----
+
+  type Tick = { id: string; name: string; unit: string; quantity: number };
+  const cases: { name: string; ticks: Tick[]; edits?: { id: string; quantity?: number; unit?: string }[]; mapLike?: boolean }[] = [
+    { name: "one item", ticks: [{ id: "a", name: "Dolo 650", unit: "PCS", quantity: 1 }] },
+    {
+      name: "three items in tick order",
+      ticks: [
+        { id: "c", name: "Telistar-AM", unit: "PCS", quantity: 1 },
+        { id: "a", name: "Febutax-40 (10tab)", unit: "PCS", quantity: 1 },
+        { id: "b", name: "Cheston Cold (10tab)", unit: "BOX", quantity: 1 },
+      ],
+      edits: [
+        { id: "a", quantity: 3 },
+        { id: "c", unit: "BOX" },
+      ],
+    },
+    { name: "a unit with a space", ticks: [{ id: "d", name: "Domipen (10tab)", unit: "10 Tablets", quantity: 2 }] },
+    { name: "a name with ( ) & % +", ticks: [{ id: "h", name: "Hydrogen Peroxide Solution (400ml) & 5% + more", unit: "PCS", quantity: 4 }] },
+    {
+      name: "the two Venolok products, as two separate lines",
+      ticks: [
+        { id: "OsMmqxhzkbN7zWu2VryV", name: "VENOLOK", unit: "PCS", quantity: 1 },
+        { id: "AOP6DEmQ6tOMajkQT6Lf", name: "VENOLOK", unit: "BOX", quantity: 2 },
+      ],
+      mapLike: true, // the old Map was keyed by name and could not hold both; run the old loop over a list of entries
+    },
+  ];
+
+  for (const c of cases) {
+    // new cart
+    let items: Tick[] = [];
+    for (const t of c.ticks) items = addItem(items, t);
+    for (const e of c.edits ?? []) items = updateItem(items, e.id, e);
+    const newMsg = buildOrderMessage(items);
+    const newUrl = whatsappUrl(newMsg);
+
+    // old cart: Map insertion order = tick order; edits change values in place
+    const entries: [string, Details][] = c.ticks.map((t) => [t.name, { quantity: t.quantity, unit: t.unit }]);
+    for (const e of c.edits ?? []) {
+      const name = c.ticks.find((t) => t.id === e.id)!.name;
+      const d = entries.find(([n]) => n === name)![1];
+      if (e.quantity !== undefined) d.quantity = e.quantity;
+      if (e.unit !== undefined) d.unit = e.unit;
+    }
+    const old = c.mapLike ? oldMessage({ forEach: (cb) => entries.forEach(([k, v]) => cb(v, k)) }) : oldMessage(new Map(entries));
+
+    assertEqual(newMsg, old.message, `message differs: ${c.name}`);
+    assertEqual(newUrl, old.whatsappURL, `URL differs: ${c.name}`);
+    if (c.mapLike && newMsg.split("\n").filter((l) => l.startsWith("- ")).length !== 2) throw new Error("Venolok: expected two lines");
+  }
+  return `${cases.length} carts`;
+});
+
 /* =================================================================================================== */
 const only = process.argv.slice(2);
 let failed = 0;

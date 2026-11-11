@@ -274,7 +274,7 @@
   background: transparent !important;
 }
 
-.page-admin .navbar-toggler-icon i {
+.page-admin .navbar-toggler-icon :is(i, svg) {
   font-size: 1.2em;
   line-height: 1;
   color: inherit;
@@ -693,7 +693,7 @@
   margin-top: 1rem;
 }
 
-.page-admin-help .tip-box i {
+.page-admin-help .tip-box :is(i, svg) {
   color: #ffc107;
 }
 
@@ -705,7 +705,7 @@
   margin-top: 1rem;
 }
 
-.page-admin-help .warning-box i {
+.page-admin-help .warning-box :is(i, svg) {
   color: #dc3545;
 }
 
