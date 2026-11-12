@@ -38,7 +38,7 @@ export function merge(snapshot: CatalogueFile, meta: Meta, deltas: Product[]): C
 /** Do we need the two delta queries? */
 export const needsDeltas = (meta: Meta, T: string) => meta === null || !meta.version || meta.version > T;
 
-/** Steps 2–3 with injectable I/O (the golden test passes fakes). */
+/** Steps 2–3 with injectable I/O. */
 export async function freshen(snapshot: CatalogueFile, io: FreshnessIO): Promise<{ file: CatalogueFile; meta: Meta; deltas: Product[]; failed: boolean }> {
   const T = snapshot.snapshotAt;
   let meta: Meta;

@@ -3,16 +3,9 @@ node_modules
 out
 .git
 .env*
-legacy
-docs
 ignr
-tests
-playwright-report
-test-results
 public/data
 *.md
-# Local leftovers that would only bust the build cache.
-out-*
 *.tsbuildinfo
 *.log
 .DS_Store

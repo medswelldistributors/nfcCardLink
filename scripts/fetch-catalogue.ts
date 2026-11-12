@@ -20,7 +20,7 @@ async function main() {
   const { CATEGORY_ORDER } = await import("../lib/catalogue/categories");
 
   const cfg = restConfig();
-  console.log(`[fetch-catalogue] Firestore host: ${cfg.host}  project: ${cfg.projectId}${cfg.emulator ? "  (EMULATOR)" : ""}`);
+  console.log(`[fetch-catalogue] Firestore host: ${cfg.host}  project: ${cfg.projectId}`);
 
   // meta/catalogue first: a product write that lands after this read is newer than the baseline,
   // so the browser's delta query still finds it.

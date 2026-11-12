@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { signOut } from "firebase/auth";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { firebase, FIREBASE_TARGET } from "@/lib/firebase/client";
+import { firebase } from "@/lib/firebase/client";
 
 const LINKS: { href: string; label: string; icon: IconName; page: string }[] = [
   { href: "/", label: "Home", icon: "home", page: "home" },
@@ -50,9 +50,10 @@ export function AdminNavbar() {
         <Link className="navbar-brand d-flex align-items-center" href="/">
           <Icon name="pills" className="me-2" style={{ color: "var(--brand-secondary)" }} />
           MedsWell Admin
+          {/* Dev-only reminder: admin saves always go to the live database. */}
           {process.env.NODE_ENV === "development" ? (
-            <span className={`badge ms-2 ${FIREBASE_TARGET === "EMULATOR" ? "bg-success" : "bg-danger"}`} style={{ fontSize: "0.65rem" }} id="firebase-target-badge">
-              {FIREBASE_TARGET}
+            <span className="badge ms-2 bg-danger" style={{ fontSize: "0.65rem" }}>
+              LIVE
             </span>
           ) : null}
         </Link>

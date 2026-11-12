@@ -1,17 +1,17 @@
-/ignr
+# dependencies and build output
 node_modules
 .next
 out
 public/data/
-.env*.local
-.DS_Store
-docs/perf/*.json
-docs/perf/screens/
-playwright-report/
-test-results/
 next-env.d.ts
-out-image/
-out-broken/
 *.tsbuildinfo
+
+# local secrets
+.env*.local
+
+# written by `next dev`
 AGENTS.md
-*-debug.log
+
+# local only
+/ignr
+.DS_Store

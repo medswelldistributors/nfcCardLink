@@ -1,4 +1,4 @@
-// Exact port of legacy/helper.js parseBulkProducts (the golden test runs both on the same fixtures).
+// Exact port of the old helper.js parseBulkProducts.
 
 export type ParsedProduct = {
   id: string;

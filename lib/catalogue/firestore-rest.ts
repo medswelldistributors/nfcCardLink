@@ -1,5 +1,4 @@
 // Firestore REST access. Runs at build time (Node) and in the browser. No Firebase SDK.
-// In emulator mode it only ever talks to 127.0.0.1:8085 and refuses any project id that does not start with "demo-".
 
 export type RestValue = {
   stringValue?: string;
@@ -19,22 +18,16 @@ export type RestDoc = {
   updateTime?: string;
 };
 
-export type RestConfig = { base: string; key: string; emulator: boolean; projectId: string; host: string };
+export type RestConfig = { base: string; key: string; projectId: string; host: string };
 
 export function restConfig(): RestConfig {
   // Literal process.env.NEXT_PUBLIC_* reads, so Next inlines them into the browser bundle.
-  const emulator = process.env.NEXT_PUBLIC_FIREBASE_EMULATOR === "1";
   const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "";
   const apiKey = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || "";
   if (!projectId) throw new Error("NEXT_PUBLIC_FIREBASE_PROJECT_ID is not set");
-  if (emulator) {
-    if (!projectId.startsWith("demo-")) throw new Error(`Emulator mode refuses project id "${projectId}": it must start with "demo-"`);
-    return { base: `http://127.0.0.1:8085/v1/projects/${projectId}/databases/(default)/documents`, key: "", emulator, projectId, host: "127.0.0.1:8085" };
-  }
   return {
     base: `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`,
     key: apiKey,
-    emulator,
     projectId,
     host: "firestore.googleapis.com",
   };

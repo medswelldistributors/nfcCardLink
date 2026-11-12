@@ -1,5 +1,5 @@
-# Local Docker setup for the static catalogue. One project with fixed names: the first `up` creates the
-# containers, and every later `up` / `start` reuses the same ones (no new container per run).
+# Local Docker setup. One project with fixed names: the first `up` creates the container, and every later
+# `up` / `start` reuses the same one (no new container per run).
 #
 #   docker compose up -d --build   first run, or after a code change. The build fetches the LIVE catalogue.
 #   docker compose up -d           start it again: same container, no rebuild → http://localhost:3398
@@ -9,7 +9,7 @@
 #   Fresh live data without a code change (the build step is cached otherwise):
 #   docker compose build --no-cache catalogue && docker compose up -d
 #
-# Admin pages on 3398 talk to the LIVE database. Test admin saves only on the emulator (npm run dev:emulator).
+# Admin pages on 3398 talk to the LIVE database.
 name: medswell-catalogue
 
 services:
@@ -21,24 +21,6 @@ services:
       context: .
       secrets: [env_local]
     ports: ["3398:8080"]
-
-  # Serves a local folder (default: out/) through the same nginx config, on 3397. Used for the emulator
-  # build (S10) and the route-guard test. Not started by a plain `docker compose up`.
-  #   docker compose --profile preview up -d preview
-  #   PREVIEW_DIR=./out-broken docker compose --profile preview up -d preview
-  #     (another folder replaces the container under the same name; the same folder reuses it)
-  #   docker compose --profile preview restart preview   after `next build` replaced out/
-  preview:
-    image: nginx:1.27-alpine
-    container_name: medswell-catalogue-preview
-    profiles: [preview]
-    environment:
-      PORT: "8080"
-    ports: ["3397:8080"]
-    volumes:
-      - ${PREVIEW_DIR:-./out}:/usr/share/nginx/html:ro
-      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
-      - ./nginx/common-headers.conf:/etc/nginx/snippets/common-headers.conf:ro
 
 secrets:
   env_local:
