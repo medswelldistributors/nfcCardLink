@@ -25,7 +25,8 @@ services:
   # Serves a local folder (default: out/) through the same nginx config, on 3397. Used for the emulator
   # build (S10) and the route-guard test. Not started by a plain `docker compose up`.
   #   docker compose --profile preview up -d preview
-  #   PREVIEW_DIR=./out-broken docker compose --profile preview up -d preview   (same container, new folder)
+  #   PREVIEW_DIR=./out-broken docker compose --profile preview up -d preview
+  #     (another folder replaces the container under the same name; the same folder reuses it)
   #   docker compose --profile preview restart preview   after `next build` replaced out/
   preview:
     image: nginx:1.27-alpine
