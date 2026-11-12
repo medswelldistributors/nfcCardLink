@@ -8,6 +8,13 @@ export async function catalogueJson(request: APIRequestContext): Promise<{ snaps
   return res.json();
 }
 
+// ---------- catalogue cards ----------
+export const cards = (page: Page) => page.locator("#product-list > [data-product-id]");
+export const cardIds = (page: Page) => cards(page).evaluateAll((els) => els.map((e) => e.getAttribute("data-product-id") ?? ""));
+export const card = (page: Page, id: string) => page.locator(`#product-list > [data-product-id="${id}"]`);
+/** "PCS|BOX" → ["PCS", "BOX"], as the card draws its unit select. */
+export const units = (p: WireProduct) => (p.unitOfSale ?? "").split("|").map((s) => s.trim());
+
 // ---------- Firestore requests made by a page ----------
 export function firestoreRequests(page: Page, host: RegExp = /firestore\.googleapis\.com|127\.0\.0\.1:8085/) {
   const urls: string[] = [];
