@@ -4,7 +4,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { filter } from "@/lib/catalogue/search";
-import { useCatalogue } from "@/lib/catalogue/store";
+import { loadCatalogue, useCatalogue } from "@/lib/catalogue/store";
 import type { CategoryKey, Product } from "@/lib/catalogue/types";
 import { PAGE_SIZE } from "@/lib/site";
 import { useCatalogueQuery } from "./CatalogueProvider";
@@ -72,16 +72,26 @@ export function CatalogueGrid({ initial, total, category, offset, preloadFirst }
   }
   const ready = !!full;
   const hasMore = matches ? ready && count < matches.length : start + shown.length < listTotal;
-  const loadMore = () => setChunk({ q: deferredQuery, n: count + PAGE_SIZE });
+  const loadMore = () => {
+    loadCatalogue().catch(() => {});
+    setChunk({ q: deferredQuery, n: count + PAGE_SIZE });
+  };
+
+  // Searching needs the whole list now (the idle load may not have run yet).
+  useEffect(() => {
+    if (searching) loadCatalogue().catch(() => {});
+  }, [searching]);
 
   // ---- infinite scroll ----
   const sentinel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = sentinel.current;
-    if (!el || !ready || !hasMore || typeof IntersectionObserver === "undefined") return;
+    if (!el || !hasMore || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) setChunk({ q: deferredQuery, n: count + PAGE_SIZE });
+        if (!entries.some((e) => e.isIntersecting)) return;
+        if (ready) setChunk({ q: deferredQuery, n: count + PAGE_SIZE });
+        else loadCatalogue().catch(() => {}); // the effect runs again once the data is in
       },
       { rootMargin: "800px 0px" },
     );
@@ -94,6 +104,7 @@ export function CatalogueGrid({ initial, total, category, offset, preloadFirst }
   const [scrollTarget, setScrollTarget] = useState<Pos | null>(null);
   useEffect(() => {
     pending.current = readPos();
+    if (pending.current) loadCatalogue().catch(() => {});
   }, []);
   useEffect(() => {
     const pos = pending.current;
@@ -137,7 +148,14 @@ export function CatalogueGrid({ initial, total, category, offset, preloadFirst }
       </p>
       <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-4" id="product-list">
         {shown.map((p, i) => (
-          <ProductCard key={p.id} product={p} preload={preloadFirst && !matches && i < 4} onQuickView={setQuick} onOpen={savePos} />
+          <ProductCard
+            key={p.id}
+            product={p}
+            preload={preloadFirst && !matches && i < 4}
+            highPriority={preloadFirst && !matches && i === 0}
+            onQuickView={setQuick}
+            onOpen={savePos}
+          />
         ))}
       </div>
 

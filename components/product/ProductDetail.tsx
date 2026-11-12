@@ -73,7 +73,7 @@ export function ProductDetail({ product: p, related, deleted = false }: Props) {
         <div className="col-md-5">
           <div className={`product-hero${p.isPopular ? " popular-card" : ""}`}>
             <button type="button" className="product-hero-btn" aria-label={`Larger image of ${p.name}`} onClick={() => setZoom(true)}>
-              <ProductImage src={p.imageUrl} alt={p.name} className="product-hero-image" sizes="(max-width: 768px) 100vw, 480px" width={480} height={480} preload />
+              <ProductImage src={p.imageUrl} alt={p.name} className="product-hero-image" sizes="(max-width: 768px) 100vw, 480px" width={480} height={480} preload fetchPriority="high" />
             </button>
           </div>
         </div>

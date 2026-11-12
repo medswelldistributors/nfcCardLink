@@ -9,7 +9,7 @@ import { fitTitle, fullTitle, productTitle } from "@/lib/seo";
 import { ProductDetail } from "./ProductDetail";
 
 export function FallbackClient() {
-  const store = useCatalogue();
+  const store = useCatalogue({ eager: true });
   const [slug, setSlug] = useState<string | null>(null);
 
   useEffect(() => {

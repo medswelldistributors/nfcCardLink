@@ -47,15 +47,32 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l);
 };
 
-/** Starts the load after mount and re-renders when it settles. */
-export function useCatalogue(): StoreState {
+let scheduled = false;
+
+/** Loads when the browser is idle after the page's own load, so the data file and the freshness check never
+ *  compete with the first paint and the LCP image. Anything that needs the data now calls loadCatalogue(). */
+export function scheduleCatalogueLoad() {
+  if (scheduled || inflight || typeof window === "undefined") return;
+  scheduled = true;
+  const run = () => {
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (idle) idle(() => loadCatalogue().catch(() => {}), { timeout: 2000 });
+    else setTimeout(() => loadCatalogue().catch(() => {}), 200);
+  };
+  if (document.readyState === "complete") run();
+  else window.addEventListener("load", run, { once: true });
+}
+
+/** Subscribes to the store. `eager` loads at once; otherwise the load waits for idle time (see above). */
+export function useCatalogue({ eager = false }: { eager?: boolean } = {}): StoreState {
   const s = useSyncExternalStore(
     subscribe,
     () => state,
     () => SERVER_STATE,
   );
   useEffect(() => {
-    loadCatalogue().catch(() => {});
-  }, []);
+    if (eager) loadCatalogue().catch(() => {});
+    else scheduleCatalogueLoad();
+  }, [eager]);
   return s;
 }

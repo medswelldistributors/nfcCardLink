@@ -1,6 +1,8 @@
 // Font Awesome as tree-shaken SVG (D5). Names are the old "fa-…" class names without the prefix.
-// Deep imports: only the icons listed here end up in the bundle.
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// Deep imports: only the icons listed here end up in the bundle. The <svg> is the exact markup the Font Awesome
+// React component renders (same classes, so @fortawesome/fontawesome-svg-core/styles.css styles it), but without
+// shipping the Font Awesome runtime (~31 KB gzip) to every page.
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons/faWhatsapp";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons/faArrowLeft";
 import { faArrowUp } from "@fortawesome/free-solid-svg-icons/faArrowUp";
@@ -103,9 +105,18 @@ type Props = {
   fw?: boolean;
   spin?: boolean;
   rotation?: 90 | 180 | 270;
-  style?: React.ComponentProps<typeof FontAwesomeIcon>["style"];
+  style?: React.CSSProperties;
 };
 
 export function Icon({ name, className, fw, spin, rotation, style }: Props) {
-  return <FontAwesomeIcon icon={ICONS[name]} className={className} fixedWidth={fw} widthAuto={!fw} spin={spin} rotation={rotation} style={style} aria-hidden="true" />;
+  const def: IconDefinition = ICONS[name];
+  const [width, height, , , path] = def.icon;
+  const classes = ["svg-inline--fa", `fa-${def.iconName}`, className, fw ? "fa-fw" : "fa-width-auto", spin ? "fa-spin" : "", rotation ? `fa-rotate-${rotation}` : ""]
+    .filter(Boolean)
+    .join(" ");
+  return (
+    <svg data-prefix={def.prefix} data-icon={def.iconName} className={classes} role="img" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" style={style}>
+      {Array.isArray(path) ? path.map((d, i) => <path key={i} fill="currentColor" d={d} />) : <path fill="currentColor" d={path} />}
+    </svg>
+  );
 }

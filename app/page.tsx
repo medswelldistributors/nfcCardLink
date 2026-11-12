@@ -22,7 +22,7 @@ export default function Home() {
     <div className="page-home">
       <div className="profile-page">
         <header className="profile-header">
-          <Image src={BUSINESS.bannerImage} alt="Pharmacy Banner" className="header-image" width={800} height={250} sizes="(max-width: 800px) 100vw, 800px" preload />
+          <Image src={BUSINESS.bannerImage} alt="Pharmacy Banner" className="header-image" width={800} height={250} sizes="(max-width: 800px) 100vw, 800px" preload fetchPriority="high" />
         </header>
         <Image src={BUSINESS.profilePhoto} alt="Owner Profile Photo" className="profile-photo" width={160} height={160} preload />
         <main className="profile-content">

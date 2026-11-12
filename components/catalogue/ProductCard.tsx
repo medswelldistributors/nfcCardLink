@@ -9,12 +9,14 @@ import { QuantitySelector, useOrderControl } from "./OrderControl";
 type Props = {
   product: Product;
   preload?: boolean;
+  /** fetchpriority="high": only the page's LCP candidate. */
+  highPriority?: boolean;
   onQuickView: (p: Product) => void;
   /** Called before following the title link (the catalogue stores its scroll position). */
   onOpen?: (p: Product) => void;
 };
 
-export function ProductCard({ product: p, preload = false, onQuickView, onOpen }: Props) {
+export function ProductCard({ product: p, preload = false, highPriority = false, onQuickView, onOpen }: Props) {
   const ctl = useOrderControl(p);
   return (
     <div className="col product-col" data-product-id={p.id}>
@@ -31,7 +33,7 @@ export function ProductCard({ product: p, preload = false, onQuickView, onOpen }
             </span>
           ) : null}
           <button type="button" className="quick-view-btn" aria-label={`Quick view: ${p.name}`}>
-            <ProductImage src={p.imageUrl} alt={p.name} className="card-img-top product-image" preload={preload} />
+            <ProductImage src={p.imageUrl} alt={p.name} className="card-img-top product-image" preload={preload} fetchPriority={highPriority ? "high" : undefined} />
           </button>
           <input className="form-check-input product-checkbox" type="checkbox" aria-label={`Select ${p.name}`} checked={ctl.checked} onChange={(e) => ctl.toggle(e.target.checked)} />
         </div>
