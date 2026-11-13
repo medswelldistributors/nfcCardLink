@@ -24,7 +24,8 @@ export function ProductCard({ product: p, preload = false, highPriority = false,
         <div
           className="product-image-container"
           onClick={(e) => {
-            if (!(e.target as HTMLElement).closest("input")) onQuickView(p);
+            // The checkbox and its tap zone only select the product; the rest of the image opens the quick view.
+            if (!(e.target as HTMLElement).closest(".product-checkbox-hit")) onQuickView(p);
           }}
         >
           {p.isPopular ? (
@@ -35,7 +36,9 @@ export function ProductCard({ product: p, preload = false, highPriority = false,
           <button type="button" className="quick-view-btn" aria-label={`Quick view: ${p.name}`}>
             <ProductImage src={p.imageUrl} alt={p.name} className="card-img-top product-image" preload={preload} fetchPriority={highPriority ? "high" : undefined} />
           </button>
-          <input className="form-check-input product-checkbox" type="checkbox" aria-label={`Select ${p.name}`} checked={ctl.checked} onChange={(e) => ctl.toggle(e.target.checked)} />
+          <label className="product-checkbox-hit">
+            <input className="form-check-input product-checkbox" type="checkbox" aria-label={`Select ${p.name}`} checked={ctl.checked} onChange={(e) => ctl.toggle(e.target.checked)} />
+          </label>
         </div>
         <div className="card-body">
           <div>
@@ -47,6 +50,7 @@ export function ProductCard({ product: p, preload = false, highPriority = false,
             <span className="product-content">
               {p.content} {p.form ? `(${p.mg})` : ""}
             </span>
+            {p.companyName.trim() ? <div className="product-company">{p.companyName.trim()}</div> : null}
             <div className="packing-info-container mt-2"></div>
           </div>
           <div className="mt-3 d-flex justify-content-between align-items-center">

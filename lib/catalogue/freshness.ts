@@ -80,7 +80,19 @@ export const restIO: FreshnessIO = {
   runQuery: (field, since) => runQuery(field, ">=", since, "catlogue", { cache: "no-store" }),
 };
 
+/** `next dev` makes no Firestore reads unless NEXT_PUBLIC_DEV_FRESHNESS=1 (every dev refresh would cost quota).
+ *  Both values are inlined at build time, so a production build always runs the check. */
+const SKIP_IN_DEV = process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_DEV_FRESHNESS !== "1";
+let devNoticeShown = false;
+
 export async function applyFreshness(file: CatalogueFile, io: FreshnessIO = restIO): Promise<CatalogueFile> {
+  if (SKIP_IN_DEV) {
+    if (!devNoticeShown) {
+      devNoticeShown = true;
+      console.info("[catalogue] dev mode: Firestore freshness is off, showing public/data/catalogue.json as is (NEXT_PUBLIC_DEV_FRESHNESS=1 turns it on)");
+    }
+    return file;
+  }
   const key = `catalogue-fresh:${file.snapshotAt}`;
   try {
     const cached = JSON.parse(sessionStorage.getItem(key) ?? "null") as Cached | null;

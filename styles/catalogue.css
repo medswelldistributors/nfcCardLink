@@ -476,6 +476,57 @@
   outline-offset: -2px;
 }
 
+/* The checkbox's tap zone: the image's top-right corner (54×54px around the 24px box) toggles the checkbox,
+   so a near miss on a phone selects the product instead of opening the quick view. The box itself keeps its
+   old place (top/right 15px), now measured from this zone, which sits in the same corner. */
+.page-catalogue .product-checkbox-hit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 54px;
+  height: 54px;
+  margin: 0;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Company name under the content line. */
+.page-catalogue .product-company {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #495057;
+}
+
+/* "Sort by" under the category pills. */
+.page-catalogue .sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 0.5rem;
+}
+.page-catalogue .sort-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6c757d;
+  white-space: nowrap;
+}
+.page-catalogue .sort-select {
+  width: auto;
+  max-width: 100%;
+  border-radius: 30px;
+  border-color: var(--brand-border);
+  padding-left: 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--brand-text);
+  cursor: pointer;
+}
+.page-catalogue .sort-select:focus {
+  border-color: rgba(13, 110, 253, 0.4);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
 /* Long lists: let the browser skip work for cards that are off screen. */
 .page-catalogue .product-col {
   content-visibility: auto;

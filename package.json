@@ -9,7 +9,8 @@
     "predev": "npm run fetch-data -- --if-missing",
     "build": "next build",
     "dev": "next dev -p 3300",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test lib/catalogue/search.test.ts"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "7.3.1",

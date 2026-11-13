@@ -8,12 +8,13 @@ import type { CategoryKey } from "@/lib/catalogue/types";
 import { clip, pageMeta } from "@/lib/seo";
 import { PAGE_SIZE } from "@/lib/site";
 import { CatalogueGrid } from "./CatalogueGrid";
-import { CatalogueProvider, HideWhileSearching } from "./CatalogueProvider";
+import { CatalogueProvider, HideWhileFiltered } from "./CatalogueProvider";
 import { CategoryPills } from "./CategoryPills";
 import { Pagination } from "./Pagination";
 import { PdfButton } from "./PdfButton";
 import { PriceNote } from "./PriceNote";
 import { SearchBox } from "./SearchBox";
+import { SortSelect } from "./SortSelect";
 import "@/styles/catalogue.css";
 
 type Args = { category: CategoryKey | null; page: number };
@@ -62,14 +63,15 @@ export function CataloguePage({ category, page }: Args) {
 
         <div className="filter-section">
           <CategoryPills active={category ?? "all"} />
+          <SortSelect />
         </div>
         <PriceNote />
 
         <main className="container">
           <CatalogueGrid initial={items} total={list.length} category={category} offset={(page - 1) * PAGE_SIZE} preloadFirst={page === 1} />
-          <HideWhileSearching>
+          <HideWhileFiltered>
             <Pagination base={baseOf(category)} page={page} pages={pages} />
-          </HideWhileSearching>
+          </HideWhileFiltered>
         </main>
 
         <CatalogueFooter />
