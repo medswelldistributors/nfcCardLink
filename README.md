@@ -51,7 +51,7 @@ The build fetches the **live** catalogue. Fresh data without a code change:
 docker compose build --no-cache catalogue && docker compose up -d
 ```
 
-Docker reads `.env.local` as a build secret, so no `--build-arg` flags are needed.
+The local build reads `.env.local` from the project folder, so no `--build-arg` flags are needed.
 
 ## 5. Project layout
 

@@ -18,10 +18,6 @@ services:
     image: medswell-catalogue:01
     container_name: medswell-catalogue
     build:
-      context: .
-      secrets: [env_local]
+      context: .   # the build reads .env.local from the context (see the Dockerfile)
     ports: ["3398:8080"]
 
-secrets:
-  env_local:
-    file: ./.env.local
