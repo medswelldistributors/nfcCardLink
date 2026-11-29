@@ -1,0 +1,88 @@
+# Filled in at container start by the official nginx image (envsubst). Railway sets PORT.
+# Only the real domain may be indexed. Railway's *.up.railway.app address gets "noindex".
+map $host $robots_tag {
+  default                   "noindex, nofollow";
+  medswelldistributors.in   "";
+}
+
+server {
+  listen ${PORT};
+  root /usr/share/nginx/html;
+
+  # Relative Location headers. Without this nginx writes its internal port into redirects.
+  absolute_redirect off;
+
+  gzip on;
+  gzip_types text/css application/javascript application/json image/svg+xml text/plain application/xml text/xml;
+  gzip_min_length 1024;
+
+  # One host: www → apex.
+  if ($host = www.medswelldistributors.in) { return 301 https://medswelldistributors.in$request_uri; }
+
+  # One URL per page: "/catlogue/" → "/catlogue". Export folders hold RSC data and have no index file,
+  # so "/x/" would otherwise answer 403.
+  rewrite ^/(.+)/$ /$1 permanent;
+
+  # Old Netlify URLs (".html" and Netlify's extension-less "pretty URLs").
+  location = /index.html          { return 301 /; }
+  location = /index               { return 301 /; }
+  location = /catlogue.html       { return 301 /catlogue; }
+  location = /catalogue           { return 301 /catlogue; }
+  location = /login.html          { return 301 /login; }
+  location = /addProduct.html     { return 301 /admin/add-product; }
+  location = /addProduct          { return 301 /admin/add-product; }
+  location = /updateProduct.html  { return 301 /admin/update-product; }
+  location = /updateProduct       { return 301 /admin/update-product; }
+  location = /help.html           { return 301 /admin/help; }
+  location = /help                { return 301 /admin/help; }
+  location = /landingPage.html    { return 301 /; }
+  location = /landingpage         { return 301 /; }
+  # Netlify ignored letter case; nginx does not. The old PDF code asked for "card.jpg".
+  location = /assets/card.jpg     { return 301 /assets/Card.jpg; }
+
+  # Home: serve the file directly. Going through the index directive would re-enter
+  # "location = /index.html" above and loop.
+  location = / {
+    include /etc/nginx/snippets/common-headers.conf;
+    add_header Cache-Control "no-cache";
+    try_files /index.html =404;
+  }
+
+  # Hashed build files never change under the same name.
+  location ^~ /_next/static/ {
+    include /etc/nginx/snippets/common-headers.conf;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+  }
+
+  # Product data: always revalidate (ETag → cheap 304 when unchanged).
+  location ^~ /data/ {
+    include /etc/nginx/snippets/common-headers.conf;
+    add_header Cache-Control "no-cache";
+    try_files $uri =404;
+  }
+
+  # Logo, QR code, the old PDF: rarely change, names are not hashed.
+  location ^~ /assets/ {
+    include /etc/nginx/snippets/common-headers.conf;
+    add_header Cache-Control "public, max-age=604800";
+    try_files $uri =404;
+  }
+
+  # A product added after the last build has no HTML file yet. Answer 404 (so search engines wait for
+  # the next build), but with the fallback page, which finds the product in fresh data and shows it.
+  location ^~ /products/ {
+    include /etc/nginx/snippets/common-headers.conf;
+    add_header Cache-Control "no-cache";
+    try_files $uri $uri.html =404;
+    error_page 404 /product-fallback.html;
+  }
+
+  location / {
+    include /etc/nginx/snippets/common-headers.conf;
+    add_header Cache-Control "no-cache";
+    try_files $uri $uri.html =404;
+  }
+
+  error_page 404 /404.html;
+}

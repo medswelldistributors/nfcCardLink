@@ -1,1 +1,17 @@
+# dependencies and build output
+node_modules
+.next
+out
+public/data/
+next-env.d.ts
+*.tsbuildinfo
+
+# local secrets
+.env*.local
+
+# written by `next dev`
+AGENTS.md
+
+# local only
 /ignr
+.DS_Store

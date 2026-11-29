@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.git
+.env*
+# Local builds read .env.local (public NEXT_PUBLIC_* values); it never reaches the final image.
+!.env.local
+ignr
+public/data
+*.md
+*.tsbuildinfo
+*.log
+.DS_Store

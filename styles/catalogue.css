@@ -1,0 +1,658 @@
+/* Copied verbatim from legacy/catlogue.html <style>, scoped under :where(.page-catalogue) (brief 3.1): the
+   :where() adds no specificity, so every old rule keeps its old priority against Bootstrap.
+   Only change: font-family "Poppins" → the self-hosted next/font variable.
+   New rules for the new pages are at the end, in their own section. */
+
+/* Wrapper: stands in for <body>. */
+:where(.page-catalogue) {
+  min-height: 100vh;
+  display: flow-root;
+}
+
+:where(.page-catalogue) {
+  --bs-primary-rgb: 13, 110, 253; /* Bootstrap Blue for consistency */
+  --brand-secondary: #f0f5ff;
+  --brand-text: #343a40;
+  --brand-light-gray: #f8f9fa;
+  --brand-border: #dee2e6;
+}
+:where(.page-catalogue) {
+  font-family: var(--font-poppins), sans-serif;
+  background-color: #fcfdff;
+  color: var(--brand-text);
+}
+/* =============================================
+   Product Card - Responsive Styles
+   ============================================= */
+:where(.page-catalogue) .product-card {
+  border: 1px solid var(--brand-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keep Bootstrap h-100 for equal height cards in row */
+:where(.page-catalogue) .product-card.h-100 {
+  height: 100% !important;
+}
+
+:where(.page-catalogue) .product-image-container {
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  height: 180px; /* Fixed height for consistent sizing */
+  background-color: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+:where(.page-catalogue) .product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 10px;
+  background-color: #ffffff;
+}
+
+/* Placeholder for missing/broken images */
+:where(.page-catalogue) .product-image.error {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+:where(.page-catalogue) .product-checkbox {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+:where(.page-catalogue) .card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1; /* Fill remaining space for equal height */
+}
+
+:where(.page-catalogue) .card-title {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+:where(.page-catalogue) .product-content {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+:where(.page-catalogue) .packing-info {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #0d6efd;
+}
+
+:where(.page-catalogue) .card-price-amount {
+  font-size: 0.9rem !important;
+  text-decoration: line-through;
+  color: #6c757d !important;
+}
+
+:where(.page-catalogue) .card-price {
+  font-size: 1.15rem !important;
+  font-weight: 700;
+  color: var(--bs-primary) !important;
+}
+
+:where(.page-catalogue) .quantity-selector {
+  width: clamp(100px, 20vw, 120px);
+}
+
+:where(.page-catalogue) .quantity-selector .input-group-text {
+  padding: 0.375rem 0.5rem;
+  font-size: clamp(0.75rem, 2vw, 0.875rem);
+}
+
+/* =============================================
+   Xiaomi Pad 7 Specific (800px width)
+   ============================================= */
+@media (min-width: 768px) and (max-width: 850px) {
+  :where(.page-catalogue) .product-image-container {
+    height: 140px; /* Compact for Xiaomi Pad 7 */
+  }
+
+  :where(.page-catalogue) .card-body {
+    padding: 0.75rem;
+  }
+
+  :where(.page-catalogue) .card-title {
+    font-size: 0.95rem;
+  }
+
+  :where(.page-catalogue) .product-content {
+    font-size: 0.8rem;
+  }
+
+  :where(.page-catalogue) .card-price-amount {
+    font-size: 0.85rem !important;
+  }
+
+  :where(.page-catalogue) .card-price {
+    font-size: 1rem !important;
+  }
+}
+
+/* =============================================
+   General Tablet (851px - 991px)
+   ============================================= */
+@media (max-width: 991.98px) and (min-width: 851px) {
+  :where(.page-catalogue) .product-image-container {
+    height: 160px;
+  }
+
+  :where(.page-catalogue) .card-body {
+    padding: 0.875rem;
+  }
+
+  :where(.page-catalogue) .card-title {
+    font-size: 1rem;
+  }
+
+  :where(.page-catalogue) .product-content {
+    font-size: 0.8rem;
+  }
+}
+
+/* =============================================
+   Small Tablet / Large Mobile (576px - 767px)
+   ============================================= */
+@media (max-width: 767.98px) and (min-width: 576px) {
+  :where(.page-catalogue) .product-image-container {
+    height: 160px;
+  }
+
+  :where(.page-catalogue) .card-body {
+    padding: 0.875rem;
+  }
+}
+
+/* =============================================
+   Mobile (below 576px)
+   ============================================= */
+@media (max-width: 575.98px) {
+  :where(.page-catalogue) .product-image-container {
+    height: 200px;
+  }
+
+  :where(.page-catalogue) .card-body {
+    padding: 1rem;
+  }
+
+  :where(.page-catalogue) .quantity-selector {
+    width: 100%;
+    max-width: 120px;
+  }
+}
+/* --- HEADER & SEARCH SECTION START --- */
+
+:where(.page-catalogue) .catalog-header {
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%); /* Naya Gradient Background */
+  padding: 2.5rem 1rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--brand-border);
+  margin-bottom: 2rem;
+}
+
+/* Naya Floating Search Bar Style */
+:where(.page-catalogue) .search-wrapper {
+  position: relative;
+  max-width: 550px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 50px;
+  padding: 5px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Soft shadow */
+  border: 1px solid #eee;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+:where(.page-catalogue) .search-wrapper:focus-within {
+  box-shadow: 0 8px 25px rgba(13, 110, 253, 0.15); /* Blue Glow jab click kare */
+  border-color: rgba(13, 110, 253, 0.3);
+  transform: translateY(-2px);
+}
+
+:where(.page-catalogue) .search-icon-box {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bs-primary);
+  font-size: 1.1rem;
+  margin-left: 5px;
+}
+
+:where(.page-catalogue) #search-input {
+  border: none;
+  background: transparent;
+  height: 45px;
+  font-size: 1rem;
+  padding-left: 5px;
+  box-shadow: none;
+}
+
+:where(.page-catalogue) #search-input:focus {
+  background: transparent;
+  outline: none;
+}
+
+/* Naya PDF Button Area */
+:where(.page-catalogue) .action-area {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+:where(.page-catalogue) .btn-pdf-pill {
+  background-color: #f0f7ff; /* Halka Blue Background */
+  color: var(--bs-primary);
+  border: 1px solid rgba(13, 110, 253, 0.2);
+  border-radius: 30px;
+  padding: 8px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+:where(.page-catalogue) .btn-pdf-pill:hover {
+  background-color: var(--bs-primary);
+  color: white;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Mobile ke liye adjustment */
+@media (max-width: 576px) {
+  :where(.page-catalogue) .catalog-header {
+    padding: 2rem 1rem;
+  }
+  :where(.page-catalogue) .search-wrapper {
+    width: 100%;
+  }
+}
+
+/* --- HEADER SECTION END --- */
+
+/* --- POPULAR PRODUCT CARD STYLING --- */
+:where(.page-catalogue) .product-card.popular-card {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+  border: 2px solid #fbbf24;
+  box-shadow: 0 4px 15px rgba(251, 191, 36, 0.25);
+}
+:where(.page-catalogue) .product-card.popular-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(251, 191, 36, 0.35);
+}
+:where(.page-catalogue) .popular-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
+}
+:where(.page-catalogue) .popular-badge :is(i, svg) {
+  font-size: 0.7rem;
+}
+/* --- END POPULAR PRODUCT CARD STYLING --- */
+
+:where(.page-catalogue) .product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+:where(.page-catalogue) .floating-order-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1050;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  font-size: 1.1rem;
+  padding: 0.8rem 1.5rem;
+  display: none;
+}
+:where(.page-catalogue) .floating-order-btn.visible {
+  display: flex;
+}
+:where(.page-catalogue) .item-count-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border: 2px solid white;
+}
+:where(.page-catalogue) .modal-content {
+  border-radius: 1rem;
+  border: none;
+}
+:where(.page-catalogue) .modal-header {
+  background-color: var(--brand-secondary);
+  border-bottom: none;
+  padding: 1.5rem;
+}
+:where(.page-catalogue) .modal-title {
+  font-weight: 600;
+}
+
+/* --- CATEGORY FILTER BAR --- */
+:where(.page-catalogue) .filter-bar {
+  display: flex;
+  gap: 10px;
+  padding: 0.75rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+}
+:where(.page-catalogue) .filter-bar::-webkit-scrollbar {
+  display: none;
+}
+:where(.page-catalogue) .filter-pill {
+  flex-shrink: 0;
+  padding: 6px 18px;
+  border-radius: 30px;
+  border: 1px solid var(--brand-border);
+  background: #fff;
+  color: var(--brand-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  user-select: none;
+}
+:where(.page-catalogue) .filter-pill:hover {
+  border-color: rgba(13, 110, 253, 0.4);
+  color: var(--bs-primary);
+  background: #f0f7ff;
+}
+:where(.page-catalogue) .filter-pill.active {
+  background: var(--bs-primary);
+  color: #fff;
+  border-color: var(--bs-primary);
+  box-shadow: 0 2px 8px rgba(13, 110, 253, 0.25);
+}
+:where(.page-catalogue) .filter-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+:where(.page-catalogue) .empty-state {
+  display: none;
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6c757d;
+}
+:where(.page-catalogue) .empty-state :is(i, svg) {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  color: #adb5bd;
+}
+/* --- END CATEGORY FILTER BAR --- */
+
+/* =====================================================================================================
+   NEW (not in the legacy CSS): rules the new markup needs. Kept small; the look stays the old one.
+   ===================================================================================================== */
+
+/* The ±5% note: the old inline style had "display: flex !important", which React cannot write inline. */
+.page-catalogue .price-note {
+  background-color: #fff9db;
+  color: #856404;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex !important;
+  max-width: fit-content;
+}
+
+/* Pills are links now (they were buttons). */
+.page-catalogue a.filter-pill {
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* Card title is a link to the product page; it keeps the old plain-text look. */
+.page-catalogue .card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.page-catalogue .card-title a:hover,
+.page-catalogue .card-title a:focus-visible {
+  text-decoration: underline;
+}
+
+/* The image opens the quick view; a button makes that reachable by keyboard. */
+.page-catalogue .quick-view-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.page-catalogue .quick-view-btn:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: -2px;
+}
+
+/* The checkbox's tap zone: the image's top-right corner (54×54px around the 24px box) toggles the checkbox,
+   so a near miss on a phone selects the product instead of opening the quick view. The box itself keeps its
+   old place (top/right 15px), now measured from this zone, which sits in the same corner. */
+.page-catalogue .product-checkbox-hit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 54px;
+  height: 54px;
+  margin: 0;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/* Company name under the content line. */
+.page-catalogue .product-company {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #495057;
+}
+
+/* "Sort by" under the category pills. */
+.page-catalogue .sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 0.5rem;
+}
+.page-catalogue .sort-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6c757d;
+  white-space: nowrap;
+}
+.page-catalogue .sort-select {
+  width: auto;
+  max-width: 100%;
+  border-radius: 30px;
+  border-color: var(--brand-border);
+  padding-left: 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--brand-text);
+  cursor: pointer;
+}
+.page-catalogue .sort-select:focus {
+  border-color: rgba(13, 110, 253, 0.4);
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Long lists: let the browser skip work for cards that are off screen. */
+.page-catalogue .product-col {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
+
+/* ----- product page ----- */
+.page-catalogue .product-breadcrumb {
+  --bs-breadcrumb-divider: "›";
+  font-size: 0.875rem;
+}
+.page-catalogue .product-hero {
+  border: 1px solid var(--brand-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.page-catalogue .product-hero.popular-card {
+  border: 2px solid #fbbf24;
+}
+.page-catalogue .product-hero-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.page-catalogue .product-hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  padding: 1rem;
+  background-color: #fff;
+}
+.page-catalogue .product-title {
+  font-weight: 700;
+  font-size: 1.75rem;
+  color: var(--brand-text);
+}
+.page-catalogue .popular-badge-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.page-catalogue .product-facts th {
+  width: 35%;
+  font-weight: 600;
+  color: #6c757d;
+}
+.page-catalogue .product-price-note {
+  color: #856404;
+}
+.page-catalogue .related-heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.page-catalogue .related-card {
+  border: 1px solid var(--brand-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.page-catalogue .related-card.popular-card {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+  border: 2px solid #fbbf24;
+}
+.page-catalogue .related-image {
+  height: 120px;
+  background-color: #fff;
+}
+.page-catalogue .related-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.page-catalogue .related-title a,
+.page-catalogue .company-list a,
+.page-catalogue .back-link {
+  color: inherit;
+  text-decoration: none;
+}
+.page-catalogue .related-title a:hover,
+.page-catalogue .company-list a:hover,
+.page-catalogue .back-link:hover {
+  text-decoration: underline;
+}
+.page-catalogue .related-rate {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--bs-primary);
+}
+
+/* ----- companies ----- */
+.page-catalogue .company-letter {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--bs-primary);
+  border-bottom: 1px solid var(--brand-border);
+  padding-bottom: 0.25rem;
+}
+.page-catalogue .company-list {
+  columns: 1;
+  column-gap: 2rem;
+}
+@media (min-width: 576px) {
+  .page-catalogue .company-list {
+    columns: 2;
+  }
+}
+@media (min-width: 992px) {
+  .page-catalogue .company-list {
+    columns: 3;
+  }
+}
+.page-catalogue .company-list li {
+  break-inside: avoid;
+  padding: 0.2rem 0;
+}

@@ -1,0 +1,23 @@
+# Local Docker setup. One project with fixed names: the first `up` creates the container, and every later
+# `up` / `start` reuses the same one (no new container per run).
+#
+#   docker compose up -d --build   first run, or after a code change. The build fetches the LIVE catalogue.
+#   docker compose up -d           start it again: same container, no rebuild → http://localhost:3398
+#   docker compose stop            stop it and keep the container (docker compose start brings it back)
+#   docker compose logs -f         nginx logs
+#
+#   Fresh live data without a code change (the build step is cached otherwise):
+#   docker compose build --no-cache catalogue && docker compose up -d
+#
+# Admin pages on 3398 talk to the LIVE database.
+name: medswell-catalogue
+
+services:
+  # The production image, the same one Railway builds from the Dockerfile.
+  catalogue:
+    image: medswell-catalogue:01
+    container_name: medswell-catalogue
+    build:
+      context: .   # the build reads .env.local from the context (see the Dockerfile)
+    ports: ["3398:8080"]
+
