@@ -1,6 +1,7 @@
 // Catalogue PDF: an exact port of legacy/pdfGenerator.js (PDF_CONFIG, drawHeader, popular rows, page numbers).
 // jsPDF + jspdf-autotable load only when the button is clicked. The list is the fresh store's full list, in the
 // shared display order (D7), so the PDF order now matches the screen.
+import { readDistributorUnlocked } from "./catalogue/distributor-access";
 import type { Product } from "./catalogue/types";
 
 /* =============================================================================
@@ -115,23 +116,29 @@ export async function downloadCataloguePdf(products: Product[] | null): Promise<
     // Draw header
     const startY = drawHeader(doc, logoBase64, qrBase64, pageWidth);
 
+    const showRate = readDistributorUnlocked();
+
     // Prepare table data
-    const tableData = products.map((product, index) => [
-      index + 1,
-      product.name || "-",
-      product.companyName || "-",
-      product.content || "-",
-      product.mrp ? `${product.mrp}` : "-",
-      product.rate ? `${product.rate}` : "-",
-    ]);
+    const tableData = products.map((product, index) => {
+      const row: (string | number)[] = [
+        index + 1,
+        product.name || "-",
+        product.companyName || "-",
+        product.content || "-",
+        product.mrp ? `${product.mrp}` : "-",
+      ];
+      if (showRate) row.push(product.rate ? `${product.rate}` : "-");
+      return row;
+    });
 
     // Calculate column widths
     const contentWidth = pageWidth;
+    const contentShare = showRate ? PDF_CONFIG.columns.content : PDF_CONFIG.columns.content + PDF_CONFIG.columns.rate;
     const colWidths = {
       no: (PDF_CONFIG.columns.no / 100) * contentWidth,
       name: (PDF_CONFIG.columns.name / 100) * contentWidth,
       company: (PDF_CONFIG.columns.company / 100) * contentWidth,
-      content: (PDF_CONFIG.columns.content / 100) * contentWidth,
+      content: (contentShare / 100) * contentWidth,
       mrp: (PDF_CONFIG.columns.mrp / 100) * contentWidth,
       rate: (PDF_CONFIG.columns.rate / 100) * contentWidth,
     };
@@ -139,7 +146,7 @@ export async function downloadCataloguePdf(products: Product[] | null): Promise<
     // Generate table (jspdf-autotable v5: autoTable(doc, options) instead of doc.autoTable(options))
     autoTable(doc, {
       startY: startY,
-      head: [["NO", "NAME", "COMPANY", "CONTENT", "MRP", "RATE"]],
+      head: [showRate ? ["NO", "NAME", "COMPANY", "CONTENT", "MRP", "RATE"] : ["NO", "NAME", "COMPANY", "CONTENT", "MRP"]],
       body: tableData,
       margin: { left: 0, right: 0 },
       styles: {
@@ -163,7 +170,7 @@ export async function downloadCataloguePdf(products: Product[] | null): Promise<
         2: { cellWidth: colWidths.company },
         3: { cellWidth: colWidths.content },
         4: { cellWidth: colWidths.mrp },
-        5: { cellWidth: colWidths.rate },
+        ...(showRate ? { 5: { cellWidth: colWidths.rate } } : {}),
       },
       alternateRowStyles: {
         fillColor: PDF_CONFIG.colors.rowOdd,

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { ProductImage } from "@/components/ui/ProductImage";
 import type { Product } from "@/lib/catalogue/types";
+import { useDistributorRates } from "./DistributorRateProvider";
+import { LockedRate } from "./LockedRate";
 import { QuantitySelector, useOrderControl } from "./OrderControl";
 
 type Props = {
@@ -18,6 +20,7 @@ type Props = {
 
 export function ProductCard({ product: p, preload = false, highPriority = false, onQuickView, onOpen }: Props) {
   const ctl = useOrderControl(p);
+  const { unlocked } = useDistributorRates();
   return (
     <div className="col product-col" data-product-id={p.id}>
       <article className={`card product-card h-100${p.isPopular ? " popular-card" : ""}`}>
@@ -53,17 +56,20 @@ export function ProductCard({ product: p, preload = false, highPriority = false,
             {p.companyName.trim() ? <div className="product-company">{p.companyName.trim()}</div> : null}
             <div className="packing-info-container mt-2"></div>
           </div>
-          <div className="mt-3 d-flex justify-content-between align-items-center">
-            <div>
-              {p.mrp ? (
-                <>
-                  <span className="card-price-amount">MRP {p.mrp} ₹</span>
-                  <br />
-                </>
-              ) : null}
-              {p.rate ? <span className="card-price">Rate {p.rate} ₹</span> : null}
+          <div className="mt-3">
+            <div className="d-flex justify-content-between align-items-center gap-2">
+              <div>
+                {p.mrp ? (
+                  <>
+                    <span className="card-price-amount">MRP {p.mrp} ₹</span>
+                    {unlocked && p.rate ? <br /> : null}
+                  </>
+                ) : null}
+                {unlocked && p.rate ? <span className="card-price">Rate {p.rate} ₹</span> : null}
+              </div>
+              <QuantitySelector name={p.name} ctl={ctl} />
             </div>
-            <QuantitySelector name={p.name} ctl={ctl} />
+            {!unlocked && p.rate ? <LockedRate className="card-rate-lock" /> : null}
           </div>
         </div>
       </article>

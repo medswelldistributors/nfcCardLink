@@ -20,7 +20,7 @@ cp .env.example .env.local      # then fill in NEXT_PUBLIC_FIREBASE_API_KEY
 npm ci
 ```
 
-`.env.local` holds the public Firebase web config and the site URL. It is git-ignored; never commit it.
+`.env.local` holds the public Firebase web config, the site URL, and `NEXT_PUBLIC_DISTRIBUTOR_PASSWORD` (the catalogue password that unlocks distributor rates). It is git-ignored; never commit it.
 
 ## 3. Develop
 

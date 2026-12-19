@@ -15,6 +15,7 @@ import { PdfButton } from "./PdfButton";
 import { PriceNote } from "./PriceNote";
 import { SearchBox } from "./SearchBox";
 import { SortSelect } from "./SortSelect";
+import { UnlockDistributorRates } from "./UnlockDistributorRates";
 import "@/styles/catalogue.css";
 
 type Args = { category: CategoryKey | null; page: number };
@@ -57,6 +58,7 @@ export function CataloguePage({ category, page }: Args) {
             <SearchBox />
             <div className="action-area">
               <PdfButton />
+              <UnlockDistributorRates />
             </div>
           </div>
         </header>

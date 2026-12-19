@@ -12,6 +12,7 @@ ARG NEXT_PUBLIC_FIREBASE_PROJECT_ID
 ARG NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
 ARG NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
 ARG NEXT_PUBLIC_FIREBASE_APP_ID
+ARG NEXT_PUBLIC_DISTRIBUTOR_PASSWORD
 ENV NEXT_TELEMETRY_DISABLED=1
 # Locally, .env.local comes in through `COPY . .` (Railway has no such file and uses the ARGs above). It stays
 # in this build stage only: the final image copies nothing but out/. All its values are NEXT_PUBLIC_*, which

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { CATEGORY_LABELS } from "./catalogue/categories";
 import type { Product } from "./catalogue/types";
 import { ogImage, resized } from "./cloudinary";
-import { absoluteUrl, BUSINESS, SCHEMA_INCLUDE_PRICE } from "./site";
+import { absoluteUrl, BUSINESS } from "./site";
 
 export const TITLE_SUFFIX = " | MedsWell Distributors";
 
@@ -109,7 +109,6 @@ export const breadcrumbJsonLd = (crumbs: Crumb[]) => ({
 });
 
 export function productJsonLd(p: Product) {
-  const url = absoluteUrl(`/products/${p.slug}`);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -119,8 +118,5 @@ export function productJsonLd(p: Product) {
     sku: p.id,
     ...(p.companyName ? { brand: { "@type": "Brand", name: p.companyName } } : {}),
     category: CATEGORY_LABELS[p.category],
-    ...(SCHEMA_INCLUDE_PRICE && p.rate != null
-      ? { offers: { "@type": "Offer", price: p.rate, priceCurrency: "INR", url, seller: { "@type": "Organization", name: BUSINESS.name } } }
-      : {}),
   };
 }

@@ -262,6 +262,7 @@
 :where(.page-catalogue) .action-area {
   margin-top: 1.5rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 15px;
 }
@@ -285,6 +286,23 @@
   color: white;
   box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
   transform: translateY(-2px);
+}
+
+:where(.page-catalogue) .btn-unlock-pill {
+  background-color: #fff;
+  color: var(--bs-primary);
+  border: 1px solid rgba(13, 110, 253, 0.2);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+:where(.page-catalogue) .btn-unlock-pill:hover {
+  background-color: #f0f7ff;
+  color: var(--bs-primary);
 }
 
 /* Mobile ke liye adjustment */
@@ -655,4 +673,43 @@
 .page-catalogue .company-list li {
   break-inside: avoid;
   padding: 0.2rem 0;
+}
+
+/* Locked distributor rate: same row as the old Rate line, no card-size change. */
+.page-catalogue .locked-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bs-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+.page-catalogue .locked-rate svg {
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+.page-catalogue .product-card .card-body > .d-flex > div:first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.page-catalogue .product-card .quantity-selector {
+  flex: 0 0 auto;
+}
+.page-catalogue .card-rate-lock {
+  margin-top: 0.15rem;
+  white-space: nowrap;
+}
+.page-catalogue .card-price-amount {
+  white-space: nowrap;
+}
+.page-catalogue .related-rate-lock {
+  font-size: 0.7rem;
+  margin-top: 0.15rem;
 }

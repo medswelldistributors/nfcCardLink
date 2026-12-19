@@ -6,6 +6,7 @@ import "@fortawesome/fontawesome-svg-core/styles.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import { CartProvider } from "@/components/cart/CartProvider";
+import { DistributorRateProvider } from "@/components/catalogue/DistributorRateProvider";
 import { SITE_URL } from "@/lib/site";
 
 config.autoAddCss = false;
@@ -31,7 +32,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={poppins.variable}>
       <body>
-        <CartProvider>{children}</CartProvider>
+        <CartProvider>
+          <DistributorRateProvider>{children}</DistributorRateProvider>
+        </CartProvider>
       </body>
     </html>
   );

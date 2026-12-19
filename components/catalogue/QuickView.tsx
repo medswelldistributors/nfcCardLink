@@ -3,8 +3,11 @@
 import { Dialog } from "@/components/ui/Dialog";
 import { ProductImage } from "@/components/ui/ProductImage";
 import type { Product } from "@/lib/catalogue/types";
+import { useDistributorRates } from "./DistributorRateProvider";
+import { LockedRate } from "./LockedRate";
 
 export function QuickView({ product: p, onClose }: { product: Product | null; onClose: () => void }) {
+  const { unlocked } = useDistributorRates();
   return (
     <Dialog open={!!p} onClose={onClose} labelledBy="productModalLabel" dialogClassName="modal-dialog-centered modal-lg">
       {p ? (
@@ -62,7 +65,7 @@ export function QuickView({ product: p, onClose }: { product: Product | null; on
                 {p.rate ? (
                   <div className="d-flex justify-content-between align-items-center">
                     <span className="text-muted fs-5">Your Rate:</span>
-                    <span className="h3 fw-bold text-primary mb-0">&#8377; {p.rate}</span>
+                    {unlocked ? <span className="h3 fw-bold text-primary mb-0">&#8377; {p.rate}</span> : <LockedRate />}
                   </div>
                 ) : null}
               </div>

@@ -2,6 +2,8 @@
 // The product page body. No server-only imports: the fallback page renders it from fresh data in the browser.
 import Link from "next/link";
 import { useState } from "react";
+import { useDistributorRates } from "@/components/catalogue/DistributorRateProvider";
+import { LockedRate } from "@/components/catalogue/LockedRate";
 import { QuantitySelector, useOrderControl } from "@/components/catalogue/OrderControl";
 import { Dialog } from "@/components/ui/Dialog";
 import { Icon } from "@/components/ui/Icon";
@@ -21,6 +23,7 @@ type Props = {
 
 export function ProductDetail({ product: p, related, deleted = false }: Props) {
   const ctl = useOrderControl(p);
+  const { unlocked } = useDistributorRates();
   const [zoom, setZoom] = useState(false);
   const units = unitOptions(p.unitOfSale);
   const categoryHref = `/catlogue/${p.category}`;
@@ -139,7 +142,7 @@ export function ProductDetail({ product: p, related, deleted = false }: Props) {
             {p.rate ? (
               <div className="d-flex justify-content-between align-items-center">
                 <span className="text-muted fs-5">Your Rate:</span>
-                <span className="h3 fw-bold text-primary mb-0">&#8377; {p.rate}</span>
+                {unlocked ? <span className="h3 fw-bold text-primary mb-0">&#8377; {p.rate}</span> : <LockedRate />}
               </div>
             ) : null}
             <p className="small mt-2 mb-0 product-price-note">
